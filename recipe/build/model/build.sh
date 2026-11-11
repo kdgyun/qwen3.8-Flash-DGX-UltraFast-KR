@@ -20,9 +20,12 @@ image="${IMAGE:-qwen38-flash-dgx:iter6d-20260910}"
 
 base="$(basename "$model_dir")"
 output="$(basename "$out_dir")"
+# KR edition: the repository stays read-only at /work, but the tests run from a writable
+# tmpfs scratch directory, because test_safetensors_roundtrip writes a relative scratch file
+# (upstream issues #2 and #3; without this the first test gate fails with EROFS).
 docker_common=(docker run --rm --network none --memory 8g --ipc=host
   --user "$(id -u):$(id -g)" -e PYTHONDONTWRITEBYTECODE=1
-  -v "$here:/work:ro" -v "$models_root:/models" -w /work
+  --tmpfs /tmp -v "$here:/work:ro" -v "$models_root:/models" -w /tmp
   --entrypoint python3 "$image")
 build_args=(/work/build_int4side_model_dir.py --tier drafter-dense --group-size 32
   --model-dir "/models/$base" --out-dir "/models/$output")
