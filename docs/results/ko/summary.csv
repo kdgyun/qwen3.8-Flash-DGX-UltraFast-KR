@@ -1,0 +1,8 @@
+case,thinking,v16b_tok_s,v16b_ko_tok_s,change_pct,v16b_tokens_per_step,v16b_ko_tokens_per_step
+en_code_think,low,64.2,61.2,-5,3.23,3.09
+en_code_nothink,off,66.9,66.1,-1,3.38,3.36
+ko_explain_think,low,40.7,48.9,+20,2.05,2.45
+ko_explain_nothink,off,31.2,48.2,+54,1.57,2.39
+ko_report_think,low,32.0,54.5,+70,1.64,2.76
+ko_report_nothink,off,25.9,49.6,+92,1.32,2.46
+en_copy_1stream,low,74.5,74.1,-1,3.97,3.97

@@ -3,6 +3,8 @@
 
 # Qwen3.8 Flash · DGX UltraFast
 
+> **한국어판 (KR edition)**: 한국어 출력용 MTP 초안 어휘와 설치 중 막히는 버그 수정을 더한 포크입니다. [README.ko.md](README.ko.md)를 보세요.
+
 A vLLM serving recipe for Qwen3.8-Flash-Next on a single NVIDIA DGX Spark or other GB10 system. The promoted configuration, v16b, decodes a copy-heavy workload at up to **74.1 tok/s** on one stream and **212.2 tok/s** aggregate across eight concurrent streams, among the fastest publicly documented GB10 recipes in that workload class. The speed comes from MTP speculative decoding with a dense drafter and a leaner per-step path, not from lower-bit target weights: the W4A16/FP8 target verifies every drafted token with block rejection, the served stack scores 93% on a 492-item evaluation suite on two seeds, and its teacher-forced agreement with the original checkpoint sits inside the measurement noise band. Every published number ships with its raw per-round data and the script that measured it, and the whole stack builds from public downloads.
 
 Based on [Saren-Arterius/qwen3.8-Flash-DGX-AutoRound](https://github.com/Saren-Arterius/qwen3.8-Flash-DGX-AutoRound) (Apache-2.0, (c) blazux).

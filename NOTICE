@@ -16,3 +16,11 @@ credited at https://github.com/vllm-project/vllm .
 
 Model weights, datasets and downloaded container layers are not included in
 this repository and remain under their own terms.
+
+Korean edition
+https://github.com/kdgyun/qwen3.8-Flash-DGX-UltraFast-KR
+Modifications copyright 2026 kdgyun, licensed under the Apache License, Version 2.0.
+This fork changes recipe/build/model/build.sh and recipe/benchmarks/prompts.example.json,
+and adds recipe/config/v16b-ko, recipe/tools/build_draft_vocab_ko.py,
+recipe/tools/build_draft_vocab_ko.sh, recipe/benchmarks/bench_lang.py, README.ko.md and
+docs/results/ko. Changed files carry a "KR edition" note where the format allows comments.

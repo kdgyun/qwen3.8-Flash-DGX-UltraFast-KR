@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Qwen3.8 Flash · DGX UltraFast — changelog
 
+## KR edition
+
+Fork changes on top of v16b. The v16b-ko variant serves a 72,384-id draft vocabulary: the v16b 65,536 ids plus the tokenizer's 6,807 Hangul-bearing tokens and 41 alignment ids, rebuilt reproducibly by `recipe/tools/build_draft_vocab_ko.sh`. It publishes the API on the loopback interface by default. The model build step runs its tests from a writable tmpfs (upstream issues #2 and #3), the example agent workload gains task ids, and `bench_lang.py` measures speed and acceptance by output language. Method and results: [README.ko.md](../README.ko.md).
+
 ## Licensing change
 
 The whole repository is now licensed under Apache-2.0, matching the upstream recipe. The earlier noncommercial terms on original scripts, docs, data and images no longer apply. Attribution is kept through the root [NOTICE](../NOTICE) file.

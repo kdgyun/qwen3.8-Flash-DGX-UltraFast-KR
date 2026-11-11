@@ -1,0 +1,252 @@
+{
+ "label": "v16b-ko",
+ "model": "qwen",
+ "runs": 2,
+ "max_tokens": 1000,
+ "effort": "low",
+ "started": "2026-11-11T11:34:46+0900",
+ "summary": [
+  {
+   "case": "en_code_think",
+   "name": "English code",
+   "thinking": "low",
+   "decode_tok_s": 61.20296810539702,
+   "tokens_per_step": 3.0863505103548183,
+   "acceptance": 0.6954501701182727,
+   "ttft_s": 1.393045209988486,
+   "completion_tokens": 1000.0
+  },
+  {
+   "case": "en_code_nothink",
+   "name": "English code",
+   "thinking": "off",
+   "decode_tok_s": 66.09605961075974,
+   "tokens_per_step": 3.3562643600486552,
+   "acceptance": 0.7854214533495518,
+   "ttft_s": 0.17709230649052188,
+   "completion_tokens": 1000.0
+  },
+  {
+   "case": "ko_explain_think",
+   "name": "Korean explanation",
+   "thinking": "low",
+   "decode_tok_s": 48.88076113190715,
+   "tokens_per_step": 2.450501253132832,
+   "acceptance": 0.48350041771094404,
+   "ttft_s": 0.21254448348190635,
+   "completion_tokens": 1000.0
+  },
+  {
+   "case": "ko_explain_nothink",
+   "name": "Korean explanation",
+   "thinking": "off",
+   "decode_tok_s": 48.15751523172173,
+   "tokens_per_step": 2.38993044451551,
+   "acceptance": 0.4633101481718367,
+   "ttft_s": 0.14555373246548697,
+   "completion_tokens": 1000.0
+  },
+  {
+   "case": "ko_report_think",
+   "name": "Korean bullet report",
+   "thinking": "low",
+   "decode_tok_s": 54.46743713058186,
+   "tokens_per_step": 2.7588623912342896,
+   "acceptance": 0.586287463744763,
+   "ttft_s": 0.7268932534498163,
+   "completion_tokens": 308.5
+  },
+  {
+   "case": "ko_report_nothink",
+   "name": "Korean bullet report",
+   "thinking": "off",
+   "decode_tok_s": 49.598720098769064,
+   "tokens_per_step": 2.4590633423180592,
+   "acceptance": 0.4863544474393531,
+   "ttft_s": 0.4863782160100527,
+   "completion_tokens": 135.0
+  }
+ ],
+ "tool_call_ok": 2,
+ "tool_call_runs": 2,
+ "samples": {
+  "en_code_think": [
+   {
+    "ttft_s": 2.5940765209961683,
+    "total_s": 19.268113689031452,
+    "prompt_tokens": 84,
+    "completion_tokens": 1000,
+    "decode_tok_s": 59.91395172639206,
+    "tokens_per_step": 3.0181268882175227,
+    "acceptance": 0.6727089627391742,
+    "content_head": "\n\n```python\n\"\"\"\nlru_cache_module: A type-hinted, well-documented LRU (Least Recently Used) cache implementation.\n\nProvides the LRUCache class backed by collections.OrderedDict for O(1) get/put operations.\nIncludes a comprehensive unittest suite.\n\"\"\"\n\nfrom collections import OrderedDict\nfrom typing import Generic, Hashable, Optional, TypeVar\n\nK = TypeVar(\"K\", bound=Hashable)\nV = TypeVar(\"V\")\n\n\nclas",
+    "tool_calls": []
+   },
+   {
+    "ttft_s": 0.1920138989808038,
+    "total_s": 16.17819750495255,
+    "prompt_tokens": 84,
+    "completion_tokens": 1000,
+    "decode_tok_s": 62.491984484401975,
+    "tokens_per_step": 3.1545741324921135,
+    "acceptance": 0.7181913774973712,
+    "content_head": "\n\n```python\n\"\"\"\nlru_cache.py - A type-safe LRU (Least Recently Used) cache implementation.\n\nThis module provides a generic LRU cache backed by a hash map and a\ndoubly-linked list, giving O(1) average-case time complexity for both\nget and put operations.\n\nUsage:\n    cache: LRUCache[str, int] = LRUCache(capacity=3)\n    cache.put(\"a\", 1)\n    cache.put(\"b\", 2)\n    assert cache.get(\"a\") == 1\n\"\"\"\n\nfrom ",
+    "tool_calls": []
+   }
+  ],
+  "en_code_nothink": [
+   {
+    "ttft_s": 0.18908739101607352,
+    "total_s": 15.115473825018853,
+    "prompt_tokens": 60,
+    "completion_tokens": 1000,
+    "decode_tok_s": 66.92920536070932,
+    "tokens_per_step": 3.3979591836734695,
+    "acceptance": 0.7993197278911565,
+    "content_head": "```python\n\"\"\"\nAn LRU (Least Recently Used) Cache implementation.\n\nThis module provides an LRU cache class that evicts the least recently used\nitem when the cache reaches its maximum capacity.\n\"\"\"\n\nfrom typing import Any, Optional, Dict\n\n\nclass LRUCache:\n    \"\"\"\n    A Least Recently Used (LRU) Cache implementation.\n    \n    This cache stores key-value pairs and evicts the least recently used\n    it",
+    "tool_calls": []
+   },
+   {
+    "ttft_s": 0.16509722196497023,
+    "total_s": 15.472527466947213,
+    "prompt_tokens": 60,
+    "completion_tokens": 1000,
+    "decode_tok_s": 65.26291386081016,
+    "tokens_per_step": 3.314569536423841,
+    "acceptance": 0.7715231788079471,
+    "content_head": "```python\n\"\"\"\nModule implementing an LRU (Least Recently Used) cache with type hints.\n\"\"\"\n\nfrom collections import OrderedDict\nfrom typing import Any, Optional, TypeVar, Generic, Tuple\n\nK = TypeVar('K')\nV = TypeVar('V')\n\n\nclass LRUCache(Generic[K, V]):\n    \"\"\"\n    A generic LRU (Least Recently Used) cache implementation.\n    \n    The cache has a fixed maximum size. When the cache is full and a new",
+    "tool_calls": []
+   }
+  ],
+  "ko_explain_think": [
+   {
+    "ttft_s": 0.22490595397539437,
+    "total_s": 20.232129224925302,
+    "prompt_tokens": 74,
+    "completion_tokens": 1000,
+    "decode_tok_s": 49.93231219501297,
+    "tokens_per_step": 2.5062656641604013,
+    "acceptance": 0.5020885547201337,
+    "content_head": "\n\n# 데이터베이스 쿼리 suddenly 느려졌을 때 실전 진단 & 해결 가이드\n\n---\n\n## 🚨 1단계: 상황 파악 (5분 이내)\n\n### 먼저 확인해야 할 것들\n\n```sql\n-- \"지금\" 무슨 일이 벌어지고 있는가?\n-- (PostgreSQL 기준)\nSELECT pid, now() - pg_stat_activity.query_start AS duration,\n       state, query, wait_event_type, wait_event\nFROM pg_stat_activity\nWHERE state != 'idle'\nORDER BY duration DESC;\n\n-- (MySQL 기준)\nSHOW PROCESSLIST;\n-- 또는\nSELECT * FROM information_schema.proce",
+    "tool_calls": []
+   },
+   {
+    "ttft_s": 0.20018301298841834,
+    "total_s": 21.087061834987253,
+    "prompt_tokens": 74,
+    "completion_tokens": 1000,
+    "decode_tok_s": 47.82921006880134,
+    "tokens_per_step": 2.394736842105263,
+    "acceptance": 0.4649122807017544,
+    "content_head": "\n\n# 데이터베이스 쿼리가 갑자기 느려졌을 때: 실무 진단 가이드\n\n---\n\n## 0. 원칙: \"갑자기\"라는 단어에 주목하라\n\n\"갑자기 느려졌다\"는 것은 **어떤 조건이 변했다**는 의미입니다. 점진적으로 느려진 것과 원인이 완전히 다릅니다.\n\n> **핵심 질문:** \"최근에 뭐 changed?\" (변경사항 목록을 먼저 확보)\n\n---\n\n## 1단계: 상황 파악 (5분 이내)\n\n### 1-1. 영향 범위 확인\n\n```\n전체 쿼리가 느린가? → 인프라/자원 문제\n특정 쿼리만 느린가? → 해당 쿼리 실행계획 변경/데이터 문제\n특정 시간에만 느린가? → 배치 잡, 리포트, 백업 등 스케줄 문제\n```\n\n### 1-2. 변경사항 체크리스트\n\n| 항목 | 확인 방법 |\n|------|-----------|\n| 배포 ",
+    "tool_calls": []
+   }
+  ],
+  "ko_explain_nothink": [
+   {
+    "ttft_s": 0.1384223389904946,
+    "total_s": 20.64071852900088,
+    "prompt_tokens": 46,
+    "completion_tokens": 1000,
+    "decode_tok_s": 48.726704161173416,
+    "tokens_per_step": 2.423728813559322,
+    "acceptance": 0.4745762711864407,
+    "content_head": "데이터베이스 쿼리가 갑자기 느려지는 현상은 운영(Maintenance) 환경에서 가장 흔하지만, 가장 긴박한 문제 중 하나입니다. 실무자로서 침착하게 체계적으로 접근하지 않으면, 불필요한 인덱스 추가나 코드 수정으로 시스템 불안정성을 초래할 수 있습니다.\n\n다음은 **\"원인 진단 순서\"**와 **\"실전 해결 방법\"**을 실무 관점에서 상세히 정리한 가이드입니다.\n\n---\n\n### 🚨 1단계: 긴급 상황 판단 및 즉시 조치 (Stop the Bleeding)\n\n갑작스러운 지연은 서비스 장애로 이어질 수 있으므로, 원인 분석 전에 **트래픽을 안정화**하는 것이 최우선입니다.\n\n1. **현재 실행 중인 무거운 쿼리 확인 및 종료**\n   - `SHOW PROCESSLIST` (MySQL) 또는 `pg_stat_",
+    "tool_calls": []
+   },
+   {
+    "ttft_s": 0.15268512594047934,
+    "total_s": 21.145394460996613,
+    "prompt_tokens": 46,
+    "completion_tokens": 1000,
+    "decode_tok_s": 47.588326302270055,
+    "tokens_per_step": 2.356132075471698,
+    "acceptance": 0.4520440251572327,
+    "content_head": "데이터베이스 쿼리의 성능 저하는 서비스의 SLA(서비스 수준 협약) 위반으로 이어질 수 있는 매우 민감한 사안입니다. 실무자 입장에서 당황하지 않고 체계적으로 접근하기 위해, **1차 원인 진단(속전속결) -> 2차 심층 분석 -> 3차 해결 및 재발 방지**의 단계로 나누어 설명해 드리겠습니다.\n\n---\n\n### 1단계: 긴급 상황 판단 및 기본 원인 확인 (5~15분 이내)\n\n쿼리가 갑자기 느려졌다면, 코드 변경이나 데이터량 증가보다는 **'환경 변화'** 또는 **'잠금(Lock) contention'**일 가능성이 높습니다.\n\n#### 1.1. 현재 진행 중인 쿼리 확인 (Active Queries)\n가장 먼저 \"지금 DB가 무엇을 하고 있는지\" 봐야 합니다.\n*   **MySQL:** `SHOW F",
+    "tool_calls": []
+   }
+  ],
+  "ko_report_think": [
+   {
+    "ttft_s": 1.1952580759534612,
+    "total_s": 6.5928192329593,
+    "prompt_tokens": 145,
+    "completion_tokens": 287,
+    "decode_tok_s": 52.988481361457204,
+    "tokens_per_step": 2.6728971962616823,
+    "acceptance": 0.557632398753894,
+    "content_head": "\n\n# 로그인 세션 비정상 만료\n\n## 현상\n- 지난주 배포 이후 일부 사용자 로그인 세션이 30분 주기로 비정상 만료됨\n\n## 원인\n- 세션 저장소 만료 시간 설정값이 1시간 → 30분으로 의도치 않게 변경됨\n\n## 조치\n- 세션 저장소 만료 시간 설정값 1시간으로 복원\n- 세션 만료 시간 임계치 초과 시 경보(Alert) 규칙 추가\n\n## 남은 일\n- 타 서비스 내 동일 설정값 존재 여부 점검\n- 점검 완료 후 결과 공유",
+    "tool_calls": []
+   },
+   {
+    "ttft_s": 0.2585284309461713,
+    "total_s": 6.139228177955374,
+    "prompt_tokens": 145,
+    "completion_tokens": 330,
+    "decode_tok_s": 55.94639289970652,
+    "tokens_per_step": 2.844827586206897,
+    "acceptance": 0.6149425287356322,
+    "content_head": "\n\n# 로그인 세션 30분 주기 끊김 현상\n\n## 제목\n배포 후 일부 사용자 로그인 세션 비정상 만료\n\n## 현상\n- 지난주 배포 이후 일부 사용자 로그인 세션 30분 주기 끊김 발생\n\n## 원인\n- 세션 저장소 만료 시간 설정값 변경 (1시간 → 30분)\n\n## 조치\n- 세션 저장소 만료 시간 설정값 원복 (30분 → 1시간)\n- 세션 만료 경보 추가\n\n## 남은 일\n- 타 서비스 동일 설정값 적용 여부 점검",
+    "tool_calls": []
+   }
+  ],
+  "ko_report_nothink": [
+   {
+    "ttft_s": 0.7525999690406024,
+    "total_s": 3.557874171063304,
+    "prompt_tokens": 117,
+    "completion_tokens": 138,
+    "decode_tok_s": 48.83925259777467,
+    "tokens_per_step": 2.446428571428571,
+    "acceptance": 0.48214285714285715,
+    "content_head": "# 로그인 세션 끊김 이슈 보고서\n\n**현상**\n*   지난주 배포 이후 일부 사용자의 로그인 세션이 30분 주기적으로 자동 로그아웃 발생\n\n**원인**\n*   세션 저장소의 만료 시간 설정값이 1시간에서 30분으로 변경된 것 확인\n\n**조치**\n*   세션 만료 시간 설정값을 기존 1시간으로 롤백 적용\n*   세션 만료 시간 변경 및 만료 사태에 대한 모니터링 경보(Alert) 추가\n\n**남은 일**\n*   내부 다른 서비스들의 세션 설정값 동일 오류 여부 전수 점검",
+    "tool_calls": []
+   },
+   {
+    "ttft_s": 0.22015646297950298,
+    "total_s": 2.870857762056403,
+    "prompt_tokens": 117,
+    "completion_tokens": 132,
+    "decode_tok_s": 50.35818759976346,
+    "tokens_per_step": 2.4716981132075473,
+    "acceptance": 0.49056603773584906,
+    "content_head": "**제목: 로그인 세션 유지 시간 단축 문제 처리 보고**\n\n**현상**\n*   지난주 배포 후 일부 사용자 로그인 세션이 30분 간격으로 끊기는 현상 발생\n\n**원인**\n*   세션 저장소의 만료 시간 설정이 기존 1시간에서 30분으로 잘못 변경됨\n\n**조치**\n*   세션 만료 시간 설정을 원래 값(1시간)으로 복구\n*   설정 변경 감지를 위한 만료 경보(Alarm) 추가\n\n**남은 일**\n*   타 서비스에 동일 설정 오적용 여부 점검",
+    "tool_calls": []
+   }
+  ],
+  "tool_call": [
+   {
+    "ttft_s": 0.8433658720459789,
+    "total_s": 1.7121206070296466,
+    "prompt_tokens": 307,
+    "completion_tokens": 53,
+    "decode_tok_s": 59.8681279449076,
+    "tokens_per_step": 3.0588235294117645,
+    "acceptance": 0.6862745098039216,
+    "content_head": "",
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"서울\"}"
+     }
+    ]
+   },
+   {
+    "ttft_s": 0.3553442049305886,
+    "total_s": 1.1676240609958768,
+    "prompt_tokens": 307,
+    "completion_tokens": 54,
+    "decode_tok_s": 65.26324300902395,
+    "tokens_per_step": 3.3125,
+    "acceptance": 0.7708333333333334,
+    "content_head": "",
+    "tool_calls": [
+     {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"서울\"}"
+     }
+    ]
+   }
+  ]
+ }
+}
