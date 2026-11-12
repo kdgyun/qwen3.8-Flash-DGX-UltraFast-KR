@@ -1,0 +1,107 @@
+{
+ "description": "Ten public Korean datasets whose model-answer text ranks token ids for the v16b-ko draft vocabulary. Files are pinned to a dataset revision and checked by sha256. See recipe/tools/rank_ko_tokens.py.",
+ "characters_per_source": 40000000,
+ "holdout_every": 10,
+ "sources": [
+  {
+   "name": "KoCommercial",
+   "repo": "MarkrAI/KoCommercial-Dataset",
+   "revision": "3d3172f977f938e5ae0be23cb7ef7725b5d0cc1b",
+   "path": "default/train/0000.parquet",
+   "sha256": "959eff46762d1fc905474cb4dce44164ccacd51e3cdb6e20339f02e91b77b4cb",
+   "bytes": 110149618,
+   "license": "MIT",
+   "text": "output column"
+  },
+  {
+   "name": "OpenOrca-gugugo",
+   "repo": "squarelike/OpenOrca-gugugo-ko",
+   "revision": "eab2cf551f4cd3e4f56f317baa035387c2428c85",
+   "path": "default/train/0000.parquet",
+   "sha256": "3f202c772d6a36827696f0710b5d41308e38f814485a7d25d0aa3046ba80c898",
+   "bytes": 369683103,
+   "license": "MIT",
+   "text": "response column"
+  },
+  {
+   "name": "koVast",
+   "repo": "maywell/koVast",
+   "revision": "a2495f259c00bbabb2345d1f0e8b602332b245d6",
+   "path": "default/train/0001.parquet",
+   "sha256": "4a9c52ff2f7a0938b44ae053d9415197ae720fb25d6f5897772507eca2281de0",
+   "bytes": 138878154,
+   "license": "MIT",
+   "text": "gpt turns of conversations"
+  },
+  {
+   "name": "korean_textbooks",
+   "repo": "maywell/korean_textbooks",
+   "revision": "f2bf259f1211781764e73ab9542aed6411e908b5",
+   "path": "helpsteer/train/0000.parquet",
+   "sha256": "4d7de1669e490af030558b96bab90ac02e27bd1c697b1b484352dbb28fed19ec",
+   "bytes": 38660919,
+   "license": "Apache-2.0",
+   "text": "text column (helpsteer config)"
+  },
+  {
+   "name": "kullm-v2",
+   "repo": "nlpai-lab/kullm-v2",
+   "revision": "ea863397671ad52e2638e2be76866d27a7af52e7",
+   "path": "default/train/0000.parquet",
+   "sha256": "2d2c145f48095c71797d01ddc50c10b31a0a09d40e0bd8ab3dd8d37192366415",
+   "bytes": 126698129,
+   "license": "Apache-2.0",
+   "text": "output column"
+  },
+  {
+   "name": "open-korean-instructions",
+   "repo": "heegyu/open-korean-instructions",
+   "revision": "c166936d2b81dbfdcf244d7762f29bb3435ce843",
+   "path": "default/train/0001.parquet",
+   "sha256": "04c94933a192e55d0b9eb5580a7a8a20107fa3eff03f1ba034238c1e17b68ebc",
+   "bytes": 98197227,
+   "license": "MIT",
+   "text": "answer parts after <bot> in the text column"
+  },
+  {
+   "name": "orca-math-ko",
+   "repo": "kuotient/orca-math-word-problems-193k-korean",
+   "revision": "0b08295144f7f06a9be63692d8b9123644d80cbb",
+   "path": "default/train/0000.parquet",
+   "sha256": "b3fcfaa3221a0b9aa7e183c6803dcca04318a93bfd63f60b80712b68b808a7d4",
+   "bytes": 171362639,
+   "license": "CC-BY-SA-4.0",
+   "text": "answer column"
+  },
+  {
+   "name": "smol-koreantalk",
+   "repo": "lemon-mint/smol-koreantalk",
+   "revision": "599a9433341afafc0f6118051c09e7293bdd5963",
+   "path": "default/train/0000.parquet",
+   "sha256": "55e79084d5acd3a0cd88422ce42f20681a3a0dd052e6342138e65120439b0eed",
+   "bytes": 243995230,
+   "license": "Apache-2.0",
+   "text": "assistant messages"
+  },
+  {
+   "name": "webtext-edu",
+   "repo": "eliceai/korean-webtext-edu",
+   "revision": "6792721bad09bc99ab2f27696e5a8eea5c2f455d",
+   "path": "data-00005-of-00018.arrow",
+   "sha256": "13d8afc1c6c69d92c394dfae9a7a30faf615d244442b37009da57772c6e18460",
+   "bytes": 334441920,
+   "license": "MIT",
+   "text": "text column"
+  },
+  {
+   "name": "wikipedia",
+   "repo": "lcw99/wikipedia-korean-20240501",
+   "revision": "435cc78ba4f3e7312e99f193700e42777a1abc8e",
+   "path": "default/train/0002.parquet",
+   "sha256": "61519582e423ae7a191d492014805e30f1656e5915465563c1b2ad05b9fc6acf",
+   "bytes": 231723800,
+   "license": "CC-BY-SA-4.0 (Wikipedia text; the dataset card says Apache-2.0)",
+   "text": "text column"
+  }
+ ]
+}

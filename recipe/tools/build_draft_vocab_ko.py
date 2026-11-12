@@ -6,17 +6,18 @@ The v16b drafter scores only the 65,536 ids in
 recipe/config/v16b/draft-vocab-ids-K65536.txt.gz, a set selected from English
 prose and source code. It contains none of the tokenizer's Hangul-bearing
 tokens, so the drafter can never propose a Korean token and Korean output gets
-about one emitted token per target step.
+few emitted tokens per target step.
 
-This builder keeps every v16b id, adds every token whose text contains a Hangul
-syllable or jamo, and pads the result up to the 64-id slice alignment with
-punctuation that is common in Korean documents. It reads only the tokenizer of
-the pinned public checkpoint, so the output is reproducible from public files.
+This builder keeps every v16b id and adds the ids that the v16b list lacks, in
+the order of a Korean ranking written by rank_ko_tokens.py, until the list has
+--size ids (default 92,352, a multiple of the 64-id slice alignment). The
+ranking comes from ten public Korean datasets (recipe/tools/ko_corpus.json), so
+the added ids are the Hangul tokens plus the punctuation, digits, Hanja,
+English terms and code pieces that Korean text uses but the v16b list lacks.
 Output quality does not depend on the list: the target model verifies every
 drafted token (see docs/CONFIGURATION.md#draft-vocabulary).
 
-Run it through recipe/tools/build_draft_vocab_ko.sh, which starts the helper
-image offline; the image provides the ``tokenizers`` package.
+Standard library only. Run it through recipe/tools/build_draft_vocab_ko.sh.
 """
 
 from __future__ import annotations
@@ -24,7 +25,6 @@ from __future__ import annotations
 import argparse
 import gzip
 import hashlib
-import re
 import sys
 from pathlib import Path
 
@@ -32,66 +32,63 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "build" / "image" / "src"))
 from draft_vocab_common import SLICE_ALIGN, parse_id_list, validate_slice_size  # noqa: E402
 
-# Hangul Jamo, Compatibility Jamo, Jamo Extended-A, Syllables, Jamo Extended-B.
-HANGUL = re.compile("[ᄀ-ᇿ㄰-㆏ꥠ-꥿가-힯ힰ-퟿]")
-# Symbols that are frequent in Korean documents; used only to fill the 64-id alignment.
-KO_TYPOGRAPHY = re.compile("[·•※←-↓…、。〈-』～〜]")
+DEFAULT_SIZE = 92352
 
 
-def load_ids(path: Path, vocab_size: int) -> list[int]:
+def read_text(path: Path) -> str:
     raw = path.read_bytes()
-    text = gzip.decompress(raw).decode("utf-8") if path.suffix == ".gz" else raw.decode("utf-8")
-    return parse_id_list(text, vocab_size)
+    return gzip.decompress(raw).decode("utf-8") if path.suffix == ".gz" else raw.decode("utf-8")
+
+
+def read_ranking(path: Path) -> tuple[dict, list[int]]:
+    """Return the ranking's header fields (vocab size, corpus and tokenizer checksums) and its ids."""
+    meta, ids = {}, []
+    for line in read_text(path).splitlines():
+        if line.startswith("# ") and ":" in line:
+            key, value = line[2:].split(":", 1)
+            meta[key.strip()] = value.strip()
+        elif line and not line.startswith("#"):
+            ids.append(int(line.split("\t", 1)[0]))
+    if not ids or not {"vocab size", "corpus", "tokenizer"} <= meta.keys():
+        raise SystemExit(f"{path} is not a ranking written by rank_ko_tokens.py")
+    return meta, ids
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--tokenizer", type=Path, required=True, help="tokenizer.json of the checkpoint")
     ap.add_argument("--base", type=Path, required=True, help="v16b id list (.txt or .txt.gz)")
+    ap.add_argument("--rank", type=Path, required=True, help="ranking from rank_ko_tokens.py (.txt.gz)")
+    ap.add_argument("--size", type=int, default=DEFAULT_SIZE, help=f"ids in the output list (default {DEFAULT_SIZE})")
     ap.add_argument("--out-dir", type=Path, required=True)
     args = ap.parse_args()
 
-    from tokenizers import Tokenizer  # provided by the helper image
+    meta, ranking = read_ranking(args.rank)
+    vocab_size = int(meta["vocab size"])
+    base = parse_id_list(read_text(args.base), vocab_size)
+    if args.size % SLICE_ALIGN or args.size <= len(base):
+        raise SystemExit(f"--size must be a multiple of {SLICE_ALIGN} larger than the base list ({len(base)} ids)")
+    have = set(base)
+    added = [i for i in ranking if i not in have][: args.size - len(base)]
+    if len(added) < args.size - len(base):
+        raise SystemExit(f"the ranking has only {len(added)} ids outside the base list, {args.size - len(base)} needed")
+    ids = sorted(have.union(added))
+    validate_slice_size(len(ids), vocab_size)
 
-    tok = Tokenizer.from_file(str(args.tokenizer))
-    vocab_size = tok.get_vocab_size()
-    base = load_ids(args.base, vocab_size)
-    ids = set(base)
-    text = {i: tok.decode([i], skip_special_tokens=False) for i in range(vocab_size)}
-
-    hangul_all = [i for i in range(vocab_size) if HANGUL.search(text[i])]
-    added = [i for i in hangul_all if i not in ids]
-    ids.update(added)
-
-    need = (-len(ids)) % SLICE_ALIGN
-    pool = [i for i in range(vocab_size) if i not in ids and KO_TYPOGRAPHY.search(text[i])]
-    pad = pool[:need]
-    if len(pad) < need:  # fall back to the lowest unused ids, the earliest BPE merges
-        used = ids | set(pad)
-        pad += [i for i in range(vocab_size) if i not in used][: need - len(pad)]
-    ids.update(pad)
-
-    k = len(ids)
-    validate_slice_size(k, vocab_size)
-    base_sha = hashlib.sha256(args.base.read_bytes()).hexdigest()
+    sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
     header = [
         "# KR edition MTP draft vocabulary (recipe/tools/build_draft_vocab_ko.py)",
-        f"# base: {args.base.name} sha256 {base_sha}, {len(base)} ids",
-        f"# added: {len(added)} Hangul-bearing tokens of {len(hangul_all)} in the tokenizer",
-        f"# padding to a multiple of {SLICE_ALIGN}: {len(pad)} ids",
-        f"# total: {k} of {vocab_size} ids",
+        f"# base: {args.base.name} sha256 {sha(args.base)}, {len(base)} ids, all kept",
+        f"# added: {len(added)} ids outside the base, best first by frequency in ten public Korean datasets (rank_ko_tokens.py)",
+        f"# corpus: {meta['corpus']}",  # the ranking's own checksum is left out: its float text can differ by platform
+        f"# tokenizer: {meta['tokenizer']}",
+        f"# total: {len(ids)} of {vocab_size} ids",
     ]
-    body = "\n".join(header + [str(i) for i in sorted(ids)]) + "\n"
-
+    body = "\n".join(header + [str(i) for i in ids]) + "\n"
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    out = args.out_dir / f"draft-vocab-ids-K{k}.txt.gz"
+    out = args.out_dir / f"draft-vocab-ids-K{len(ids)}.txt.gz"
     with open(out, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as gz:
         gz.write(body.encode("utf-8"))  # mtime 0 and no file name keep the archive reproducible
-
-    print(f"tokenizer vocab {vocab_size}, base {len(base)} ids")
-    print(f"Hangul-bearing tokens {len(hangul_all)}, already in base {len(hangul_all) - len(added)}, added {len(added)}")
-    print(f"padding {len(pad)}: {' '.join(repr(text[i]) for i in pad)}")
-    print(f"wrote {out.name}: {k} ids")
+    print(f"base {len(base)} ids, added {len(added)} from the ranking, wrote {out.name}: {len(ids)} ids")
     return 0
 
 

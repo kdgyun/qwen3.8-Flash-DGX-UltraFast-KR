@@ -22,5 +22,24 @@ https://github.com/kdgyun/qwen3.8-Flash-DGX-UltraFast-KR
 Modifications copyright 2026 kdgyun, licensed under the Apache License, Version 2.0.
 This fork changes recipe/build/model/build.sh and recipe/benchmarks/prompts.example.json,
 and adds recipe/config/v16b-ko, recipe/tools/build_draft_vocab_ko.py,
-recipe/tools/build_draft_vocab_ko.sh, recipe/benchmarks/bench_lang.py, README.ko.md and
-docs/results/ko. Changed files carry a "KR edition" note where the format allows comments.
+recipe/tools/build_draft_vocab_ko.sh, recipe/tools/rank_ko_tokens.py,
+recipe/tools/ko_corpus.json, recipe/benchmarks/bench_lang.py, recipe/benchmarks/bench_iq.py,
+README.ko.md and docs/results/ko. Changed files carry a "KR edition" note where the format
+allows comments.
+
+The v16b-ko draft vocabulary ranks token ids by their frequency in the model-answer text of
+these datasets. The list holds token ids only and no text from them. The pinned revisions
+and checksums are in recipe/tools/ko_corpus.json.
+- MarkrAI/KoCommercial-Dataset (MIT)
+- squarelike/OpenOrca-gugugo-ko (MIT)
+- maywell/koVast (MIT)
+- maywell/korean_textbooks (Apache-2.0)
+- nlpai-lab/kullm-v2 (Apache-2.0)
+- heegyu/open-korean-instructions (MIT)
+- kuotient/orca-math-word-problems-193k-korean (CC BY-SA 4.0)
+- lemon-mint/smol-koreantalk (Apache-2.0)
+- eliceai/korean-webtext-edu (MIT)
+- lcw99/wikipedia-korean-20240501, text from Korean Wikipedia (CC BY-SA 4.0)
+The comparison lists in README.ko.md also used HuggingFaceTB/smol-smoltalk (Apache-2.0).
+bench_iq.py fetches its prompts at run time from MT-Bench (lm-sys/FastChat, Apache-2.0)
+and KoMT-Bench (LGAI-EXAONE, LGPL-3.0); the prompt texts are not stored here.
