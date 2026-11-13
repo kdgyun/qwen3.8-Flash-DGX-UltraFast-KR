@@ -1,0 +1,485 @@
+{
+ "depth": 4,
+ "draft_vocab": "K92352 (v16b-ko, commit 055dddc)",
+ "modes": [
+  [
+   "off",
+   700
+  ],
+  [
+   "xhigh",
+   1000
+  ]
+ ],
+ "block_size": "auto (1600)",
+ "summary": {
+  "en-off": {
+   "n": 8,
+   "decode_mean": 55.67087495774299,
+   "tps_mean": 3.238578405757771,
+   "tokens": 3725
+  },
+  "en-xhigh": {
+   "n": 8,
+   "decode_mean": 51.62660093822224,
+   "tps_mean": 3.0322641042690583,
+   "tokens": 5015
+  },
+  "ko-off": {
+   "n": 8,
+   "decode_mean": 53.126747080452596,
+   "tps_mean": 3.0431858571669466,
+   "tokens": 3911
+  },
+  "ko-xhigh": {
+   "n": 8,
+   "decode_mean": 48.0732255464456,
+   "tps_mean": 2.789263598406355,
+   "tokens": 5677
+  },
+  "en": {
+   "n": 16,
+   "decode_mean": 53.64873794798262,
+   "tps_mean": 3.135421255013415,
+   "tokens": 8740
+  },
+  "ko": {
+   "n": 16,
+   "decode_mean": 50.5999863134491,
+   "tps_mean": 2.9162247277866507,
+   "tokens": 9588
+  }
+ },
+ "parallel": [
+  {
+   "lang": "ko",
+   "mode": "off",
+   "streams": 8,
+   "window_s": 40.0,
+   "tokens": 5094,
+   "tok_s": 127.35,
+   "tokens_per_step": 2.738312735088662,
+   "requests": 19,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "off",
+   "streams": 8,
+   "window_s": 40.0,
+   "tokens": 5374,
+   "tok_s": 134.35,
+   "tokens_per_step": 3.207266229898749,
+   "requests": 20,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "xhigh",
+   "streams": 8,
+   "window_s": 40.0,
+   "tokens": 5131,
+   "tok_s": 128.275,
+   "tokens_per_step": 2.7478586723768736,
+   "requests": 12,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "xhigh",
+   "streams": 8,
+   "window_s": 40.0,
+   "tokens": 5285,
+   "tok_s": 132.125,
+   "tokens_per_step": 2.8563714902807775,
+   "requests": 14,
+   "errors": 0
+  }
+ ],
+ "rows": [
+  {
+   "id": "en-81",
+   "lang": "en",
+   "category": "writing",
+   "mode": "off",
+   "ttft_s": 0.7974170939996839,
+   "completion_tokens": 700,
+   "decode_tok_s": 39.94768525646199,
+   "tokens_per_step": 2.2918032786885245,
+   "reasoning_chars": 0,
+   "content_chars": 2947
+  },
+  {
+   "id": "en-81",
+   "lang": "en",
+   "category": "writing",
+   "mode": "xhigh",
+   "ttft_s": 0.22634688206017017,
+   "completion_tokens": 1000,
+   "decode_tok_s": 40.51062354051604,
+   "tokens_per_step": 2.33411214953271,
+   "reasoning_chars": 1191,
+   "content_chars": 3372
+  },
+  {
+   "id": "ko-81",
+   "lang": "ko",
+   "category": "writing",
+   "mode": "off",
+   "ttft_s": 0.1687969439662993,
+   "completion_tokens": 700,
+   "decode_tok_s": 35.49490276109158,
+   "tokens_per_step": 1.9971509971509973,
+   "reasoning_chars": 0,
+   "content_chars": 1270
+  },
+  {
+   "id": "ko-81",
+   "lang": "ko",
+   "category": "writing",
+   "mode": "xhigh",
+   "ttft_s": 1.924622300080955,
+   "completion_tokens": 1000,
+   "decode_tok_s": 36.381494995690325,
+   "tokens_per_step": 2.0681818181818183,
+   "reasoning_chars": 882,
+   "content_chars": 1507
+  },
+  {
+   "id": "en-91",
+   "lang": "en",
+   "category": "roleplay",
+   "mode": "off",
+   "ttft_s": 0.17054731608368456,
+   "completion_tokens": 378,
+   "decode_tok_s": 41.55077070675275,
+   "tokens_per_step": 2.3987341772151898,
+   "reasoning_chars": 0,
+   "content_chars": 1665
+  },
+  {
+   "id": "en-91",
+   "lang": "en",
+   "category": "roleplay",
+   "mode": "xhigh",
+   "ttft_s": 0.20485168893355876,
+   "completion_tokens": 1000,
+   "decode_tok_s": 42.13948739257385,
+   "tokens_per_step": 2.457002457002457,
+   "reasoning_chars": 4331,
+   "content_chars": 0
+  },
+  {
+   "id": "ko-91",
+   "lang": "ko",
+   "category": "roleplay",
+   "mode": "off",
+   "ttft_s": 0.1658548240084201,
+   "completion_tokens": 629,
+   "decode_tok_s": 36.99140413013109,
+   "tokens_per_step": 2.0996677740863787,
+   "reasoning_chars": 0,
+   "content_chars": 1311
+  },
+  {
+   "id": "ko-91",
+   "lang": "ko",
+   "category": "roleplay",
+   "mode": "xhigh",
+   "ttft_s": 0.21161078696604818,
+   "completion_tokens": 1000,
+   "decode_tok_s": 39.01501008546181,
+   "tokens_per_step": 2.2704545454545455,
+   "reasoning_chars": 3506,
+   "content_chars": 0
+  },
+  {
+   "id": "en-101",
+   "lang": "en",
+   "category": "reasoning",
+   "mode": "off",
+   "ttft_s": 0.1721592399990186,
+   "completion_tokens": 152,
+   "decode_tok_s": 51.90430274959718,
+   "tokens_per_step": 3.0392156862745097,
+   "reasoning_chars": 0,
+   "content_chars": 590
+  },
+  {
+   "id": "en-101",
+   "lang": "en",
+   "category": "reasoning",
+   "mode": "xhigh",
+   "ttft_s": 0.21280685206875205,
+   "completion_tokens": 121,
+   "decode_tok_s": 47.47937077106697,
+   "tokens_per_step": 2.7906976744186047,
+   "reasoning_chars": 388,
+   "content_chars": 105
+  },
+  {
+   "id": "ko-101",
+   "lang": "ko",
+   "category": "reasoning",
+   "mode": "off",
+   "ttft_s": 0.1678068209439516,
+   "completion_tokens": 130,
+   "decode_tok_s": 49.03009656863631,
+   "tokens_per_step": 2.8043478260869565,
+   "reasoning_chars": 0,
+   "content_chars": 228
+  },
+  {
+   "id": "ko-101",
+   "lang": "ko",
+   "category": "reasoning",
+   "mode": "xhigh",
+   "ttft_s": 0.21645095699932426,
+   "completion_tokens": 151,
+   "decode_tok_s": 45.9166301334106,
+   "tokens_per_step": 2.732142857142857,
+   "reasoning_chars": 460,
+   "content_chars": 95
+  },
+  {
+   "id": "en-111",
+   "lang": "en",
+   "category": "math",
+   "mode": "off",
+   "ttft_s": 0.1665454269386828,
+   "completion_tokens": 700,
+   "decode_tok_s": 77.54052628844931,
+   "tokens_per_step": 4.568627450980392,
+   "reasoning_chars": 0,
+   "content_chars": 1624
+  },
+  {
+   "id": "en-111",
+   "lang": "en",
+   "category": "math",
+   "mode": "xhigh",
+   "ttft_s": 0.21923282300122082,
+   "completion_tokens": 234,
+   "decode_tok_s": 70.19955648158626,
+   "tokens_per_step": 4.086206896551724,
+   "reasoning_chars": 553,
+   "content_chars": 33
+  },
+  {
+   "id": "ko-111",
+   "lang": "ko",
+   "category": "math",
+   "mode": "off",
+   "ttft_s": 0.16278375103138387,
+   "completion_tokens": 342,
+   "decode_tok_s": 74.38189146602365,
+   "tokens_per_step": 4.3164556962025316,
+   "reasoning_chars": 0,
+   "content_chars": 556
+  },
+  {
+   "id": "ko-111",
+   "lang": "ko",
+   "category": "math",
+   "mode": "xhigh",
+   "ttft_s": 0.21852753101848066,
+   "completion_tokens": 339,
+   "decode_tok_s": 61.07733912557597,
+   "tokens_per_step": 3.5257731958762886,
+   "reasoning_chars": 387,
+   "content_chars": 312
+  },
+  {
+   "id": "en-121",
+   "lang": "en",
+   "category": "coding",
+   "mode": "off",
+   "ttft_s": 0.15637981798499823,
+   "completion_tokens": 385,
+   "decode_tok_s": 70.73992451312918,
+   "tokens_per_step": 4.085106382978724,
+   "reasoning_chars": 0,
+   "content_chars": 1607
+  },
+  {
+   "id": "en-121",
+   "lang": "en",
+   "category": "coding",
+   "mode": "xhigh",
+   "ttft_s": 0.20257964404299855,
+   "completion_tokens": 1000,
+   "decode_tok_s": 61.936041505778284,
+   "tokens_per_step": 3.6363636363636362,
+   "reasoning_chars": 2142,
+   "content_chars": 1967
+  },
+  {
+   "id": "ko-121",
+   "lang": "ko",
+   "category": "coding",
+   "mode": "off",
+   "ttft_s": 0.1569034509593621,
+   "completion_tokens": 700,
+   "decode_tok_s": 61.357866012283424,
+   "tokens_per_step": 3.505,
+   "reasoning_chars": 0,
+   "content_chars": 2086
+  },
+  {
+   "id": "ko-121",
+   "lang": "ko",
+   "category": "coding",
+   "mode": "xhigh",
+   "ttft_s": 0.20224185602273792,
+   "completion_tokens": 1000,
+   "decode_tok_s": 48.61705630545678,
+   "tokens_per_step": 2.8413597733711047,
+   "reasoning_chars": 3968,
+   "content_chars": 0
+  },
+  {
+   "id": "en-131",
+   "lang": "en",
+   "category": "extraction",
+   "mode": "off",
+   "ttft_s": 1.2059943720232695,
+   "completion_tokens": 10,
+   "decode_tok_s": 50.932674885069574,
+   "tokens_per_step": 3.0,
+   "reasoning_chars": 0,
+   "content_chars": 9
+  },
+  {
+   "id": "en-131",
+   "lang": "en",
+   "category": "extraction",
+   "mode": "xhigh",
+   "ttft_s": 0.30279450898524374,
+   "completion_tokens": 68,
+   "decode_tok_s": 48.84492808093323,
+   "tokens_per_step": 3.0434782608695654,
+   "reasoning_chars": 232,
+   "content_chars": 11
+  },
+  {
+   "id": "ko-131",
+   "lang": "ko",
+   "category": "extraction",
+   "mode": "off",
+   "ttft_s": 0.26766978297382593,
+   "completion_tokens": 10,
+   "decode_tok_s": 77.0669180354608,
+   "tokens_per_step": 4.5,
+   "reasoning_chars": 0,
+   "content_chars": 9
+  },
+  {
+   "id": "ko-131",
+   "lang": "ko",
+   "category": "extraction",
+   "mode": "xhigh",
+   "ttft_s": 0.2918489769799635,
+   "completion_tokens": 187,
+   "decode_tok_s": 60.84581804993629,
+   "tokens_per_step": 3.576923076923077,
+   "reasoning_chars": 412,
+   "content_chars": 11
+  },
+  {
+   "id": "en-141",
+   "lang": "en",
+   "category": "stem",
+   "mode": "off",
+   "ttft_s": 0.15924932702910155,
+   "completion_tokens": 700,
+   "decode_tok_s": 58.602539934451656,
+   "tokens_per_step": 3.3816425120772946,
+   "reasoning_chars": 0,
+   "content_chars": 2944
+  },
+  {
+   "id": "en-141",
+   "lang": "en",
+   "category": "stem",
+   "mode": "xhigh",
+   "ttft_s": 0.20185388205572963,
+   "completion_tokens": 592,
+   "decode_tok_s": 56.91114530630052,
+   "tokens_per_step": 3.3128491620111733,
+   "reasoning_chars": 1066,
+   "content_chars": 1628
+  },
+  {
+   "id": "ko-141",
+   "lang": "ko",
+   "category": "stem",
+   "mode": "off",
+   "ttft_s": 0.1487092929892242,
+   "completion_tokens": 700,
+   "decode_tok_s": 47.218580401963905,
+   "tokens_per_step": 2.661596958174905,
+   "reasoning_chars": 0,
+   "content_chars": 1426
+  },
+  {
+   "id": "ko-141",
+   "lang": "ko",
+   "category": "stem",
+   "mode": "xhigh",
+   "ttft_s": 0.1870095399208367,
+   "completion_tokens": 1000,
+   "decode_tok_s": 50.97059382055633,
+   "tokens_per_step": 2.9239766081871346,
+   "reasoning_chars": 2281,
+   "content_chars": 1032
+  },
+  {
+   "id": "en-151",
+   "lang": "en",
+   "category": "humanities",
+   "mode": "off",
+   "ttft_s": 0.16324547701515257,
+   "completion_tokens": 700,
+   "decode_tok_s": 54.14857532803226,
+   "tokens_per_step": 3.1434977578475336,
+   "reasoning_chars": 0,
+   "content_chars": 3313
+  },
+  {
+   "id": "en-151",
+   "lang": "en",
+   "category": "humanities",
+   "mode": "xhigh",
+   "ttft_s": 0.3564596079522744,
+   "completion_tokens": 1000,
+   "decode_tok_s": 44.99165442702279,
+   "tokens_per_step": 2.5974025974025974,
+   "reasoning_chars": 906,
+   "content_chars": 4246
+  },
+  {
+   "id": "ko-151",
+   "lang": "ko",
+   "category": "humanities",
+   "mode": "off",
+   "ttft_s": 0.17109043698292226,
+   "completion_tokens": 700,
+   "decode_tok_s": 43.472317268030004,
+   "tokens_per_step": 2.461267605633803,
+   "reasoning_chars": 0,
+   "content_chars": 1391
+  },
+  {
+   "id": "ko-151",
+   "lang": "ko",
+   "category": "humanities",
+   "mode": "xhigh",
+   "ttft_s": 0.20290993398521096,
+   "completion_tokens": 1000,
+   "decode_tok_s": 41.76186185547671,
+   "tokens_per_step": 2.375296912114014,
+   "reasoning_chars": 1524,
+   "content_chars": 1385
+  }
+ ]
+}
