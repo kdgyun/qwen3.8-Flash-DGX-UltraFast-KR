@@ -8,7 +8,6 @@ Single request,"Coding, Korean answer",tok/s,46.8,59.8,27.8
 Single request,Function calling,tok/s,54.7,64.3,17.4
 Single request,Coding and function calling,tok/s,52.6,61.7,17.4
 Single request,Coding agent,tok/s,59.4,62.9,5.9
-Single request,Copy-heavy,tok/s,73.9,72.8,-1.5
 8 parallel requests,Korean non-think,tok/s,89.9,148.1,64.8
 8 parallel requests,Korean think xhigh,tok/s,100.0,144.4,44.4
 8 parallel requests,English non-think,tok/s,147.3,157.3,6.8
@@ -17,6 +16,19 @@ Single request,Copy-heavy,tok/s,73.9,72.8,-1.5
 8 parallel requests,Coding agent,tok/s,103.0,153.0,48.6
 "Next turn, time to first token",Coding agent,s,0.742,0.478,-35.6
 "Next turn, time to first token",Korean chat,s,0.689,0.513,-25.5
-"Cold long input, time to first token",29.5K tokens,s,13.369,13.442,0.6
-"Cold long input, time to first token",59K tokens,s,27.294,27.611,1.2
-"Cold long input, time to first token",118K tokens,s,57.106,57.492,0.7
+Copy-heavy peak decode,"English, 1 stream",tok/s,73.7,72.9,-1.2
+Copy-heavy peak decode,"English, 2 streams",tok/s,117.4,120.0,2.2
+Copy-heavy peak decode,"English, 3 streams",tok/s,154.3,140.1,-9.2
+Copy-heavy peak decode,"English, 4 streams",tok/s,178.0,167.5,-5.9
+Copy-heavy peak decode,"English, 5 streams",tok/s,190.8,196.6,3.1
+Copy-heavy peak decode,"English, 6 streams",tok/s,219.1,230.7,5.3
+Copy-heavy peak decode,"English, 7 streams",tok/s,234.1,227.5,-2.8
+Copy-heavy peak decode,"English, 8 streams",tok/s,259.2,261.9,1.1
+Copy-heavy peak decode,"Korean, 1 stream",tok/s,29.8,73.6,147.0
+Copy-heavy peak decode,"Korean, 2 streams",tok/s,45.7,113.4,147.9
+Copy-heavy peak decode,"Korean, 3 streams",tok/s,57.5,141.6,146.5
+Copy-heavy peak decode,"Korean, 4 streams",tok/s,67.0,170.8,154.9
+Copy-heavy peak decode,"Korean, 5 streams",tok/s,78.1,189.1,142.1
+Copy-heavy peak decode,"Korean, 6 streams",tok/s,83.8,208.5,148.7
+Copy-heavy peak decode,"Korean, 7 streams",tok/s,91.8,223.0,142.9
+Copy-heavy peak decode,"Korean, 8 streams",tok/s,97.2,246.1,153.2

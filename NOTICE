@@ -25,8 +25,9 @@ docs/CHANGELOG.md, rewrites README.md, and adds recipe/config/v16b-ko,
 recipe/build/model/build-ko.sh, recipe/build/model/merge_mtp_ko.py,
 recipe/tools/build_draft_vocab_ko.py, recipe/tools/build_draft_vocab_ko.sh,
 recipe/tools/rank_ko_tokens.py, recipe/tools/ko_corpus.json, recipe/tools/make_ko_charts.py,
-recipe/benchmarks/bench_lang.py, recipe/benchmarks/bench_iq.py, README.ko.md, docs/results/ko
-and docs/assets/ko. Changed files carry a "KR edition" note where the format allows comments.
+recipe/benchmarks/bench_lang.py, recipe/benchmarks/bench_iq.py, recipe/benchmarks/copy-prompts-ko.json,
+README.ko.md, docs/results/ko and docs/assets/ko. Changed files carry a "KR edition" note where
+the format allows comments.
 
 The UltraFast-KR draft vocabulary ranks token ids by their frequency in the model-answer text
 of these datasets. The list holds token ids only and no text from them. The pinned revisions
