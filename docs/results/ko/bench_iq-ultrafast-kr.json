@@ -1,0 +1,489 @@
+{
+ "note": "recipe/benchmarks/bench_iq.py, one GB10, image qwen38-flash-dgx:iter6d-20260910, MTP depth 3, UltraFast-KR (recipe/config/v16b-ko: retrained MTP drafter, 92,352-id draft vocabulary, --prefix-match-unit 64), measured 2026-11-15. Numbers only.",
+ "label": "ultrafast-kr",
+ "modes": [
+  [
+   "off",
+   700
+  ],
+  [
+   "xhigh",
+   1000
+  ]
+ ],
+ "summary": {
+  "en-off": {
+   "n": 8,
+   "decode_mean": 59.15560982532009,
+   "tps_mean": 3.060726296235362,
+   "tokens": 3773
+  },
+  "en-xhigh": {
+   "n": 8,
+   "decode_mean": 56.65953986092945,
+   "tps_mean": 2.965112487079528,
+   "tokens": 5024
+  },
+  "ko-off": {
+   "n": 8,
+   "decode_mean": 57.40367994473834,
+   "tps_mean": 2.8733220263908,
+   "tokens": 3516
+  },
+  "ko-xhigh": {
+   "n": 8,
+   "decode_mean": 54.27001415520193,
+   "tps_mean": 2.829351653814211,
+   "tokens": 5565
+  },
+  "en": {
+   "n": 16,
+   "decode_mean": 57.90757484312477,
+   "tps_mean": 3.012919391657445,
+   "tokens": 8797
+  },
+  "ko": {
+   "n": 16,
+   "decode_mean": 55.83684704997013,
+   "tps_mean": 2.8513368401025057,
+   "tokens": 9081
+  }
+ },
+ "parallel": [
+  {
+   "lang": "ko",
+   "mode": "off",
+   "streams": 8,
+   "window_s": 40.0,
+   "tokens": 5925,
+   "tok_s": 148.125,
+   "tokens_per_step": 2.8554158607350097,
+   "requests": 21,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "off",
+   "streams": 8,
+   "window_s": 40.0,
+   "tokens": 6291,
+   "tok_s": 157.275,
+   "tokens_per_step": 3.1204759543877043,
+   "requests": 22,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "xhigh",
+   "streams": 8,
+   "window_s": 40.0,
+   "tokens": 5778,
+   "tok_s": 144.45,
+   "tokens_per_step": 2.7366177167219328,
+   "requests": 12,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "xhigh",
+   "streams": 8,
+   "window_s": 40.0,
+   "tokens": 5807,
+   "tok_s": 145.175,
+   "tokens_per_step": 2.770992366412214,
+   "requests": 15,
+   "errors": 0
+  }
+ ],
+ "rows": [
+  {
+   "ttft_s": 0.7895522809994873,
+   "completion_tokens": 700,
+   "decode_tok_s": 44.918754743702074,
+   "tokens_per_step": 2.299342105263158,
+   "id": "en-81",
+   "lang": "en",
+   "category": "writing",
+   "mode": "off",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.42340515900286846,
+   "completion_tokens": 1000,
+   "decode_tok_s": 47.78070184088701,
+   "tokens_per_step": 2.457002457002457,
+   "id": "en-81",
+   "lang": "en",
+   "category": "writing",
+   "mode": "xhigh",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.15869069600012153,
+   "completion_tokens": 700,
+   "decode_tok_s": 42.10366420396254,
+   "tokens_per_step": 2.118181818181818,
+   "id": "ko-81",
+   "lang": "ko",
+   "category": "writing",
+   "mode": "off",
+   "reasoning_hangul": false,
+   "content_hangul": true
+  },
+  {
+   "ttft_s": 0.2848792109871283,
+   "completion_tokens": 1000,
+   "decode_tok_s": 46.13006975681113,
+   "tokens_per_step": 2.380952380952381,
+   "id": "ko-81",
+   "lang": "ko",
+   "category": "writing",
+   "mode": "xhigh",
+   "reasoning_hangul": true,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.15615083801094443,
+   "completion_tokens": 448,
+   "decode_tok_s": 50.74486616374134,
+   "tokens_per_step": 2.595375722543353,
+   "id": "en-91",
+   "lang": "en",
+   "category": "roleplay",
+   "mode": "off",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.27982848102692515,
+   "completion_tokens": 1000,
+   "decode_tok_s": 51.83715979172574,
+   "tokens_per_step": 2.693548387096774,
+   "id": "en-91",
+   "lang": "en",
+   "category": "roleplay",
+   "mode": "xhigh",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.15190969398827292,
+   "completion_tokens": 398,
+   "decode_tok_s": 40.50723517820205,
+   "tokens_per_step": 2.0463917525773194,
+   "id": "ko-91",
+   "lang": "ko",
+   "category": "roleplay",
+   "mode": "off",
+   "reasoning_hangul": false,
+   "content_hangul": true
+  },
+  {
+   "ttft_s": 0.2800367009767797,
+   "completion_tokens": 1000,
+   "decode_tok_s": 46.910104568757454,
+   "tokens_per_step": 2.4330900243309,
+   "id": "ko-91",
+   "lang": "ko",
+   "category": "roleplay",
+   "mode": "xhigh",
+   "reasoning_hangul": true,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.16289746400434524,
+   "completion_tokens": 128,
+   "decode_tok_s": 64.28332432057069,
+   "tokens_per_step": 3.3421052631578947,
+   "id": "en-101",
+   "lang": "en",
+   "category": "reasoning",
+   "mode": "off",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.27823561697732657,
+   "completion_tokens": 200,
+   "decode_tok_s": 57.12208071423248,
+   "tokens_per_step": 3.015151515151515,
+   "id": "en-101",
+   "lang": "en",
+   "category": "reasoning",
+   "mode": "xhigh",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.16272634000051767,
+   "completion_tokens": 102,
+   "decode_tok_s": 47.218764490988974,
+   "tokens_per_step": 2.4047619047619047,
+   "id": "ko-101",
+   "lang": "ko",
+   "category": "reasoning",
+   "mode": "off",
+   "reasoning_hangul": false,
+   "content_hangul": true
+  },
+  {
+   "ttft_s": 0.2890855050063692,
+   "completion_tokens": 177,
+   "decode_tok_s": 54.69570514473255,
+   "tokens_per_step": 2.870967741935484,
+   "id": "ko-101",
+   "lang": "ko",
+   "category": "reasoning",
+   "mode": "xhigh",
+   "reasoning_hangul": false,
+   "content_hangul": true
+  },
+  {
+   "ttft_s": 0.15849019901361316,
+   "completion_tokens": 685,
+   "decode_tok_s": 69.13029189898288,
+   "tokens_per_step": 3.654255319148936,
+   "id": "en-111",
+   "lang": "en",
+   "category": "math",
+   "mode": "off",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.28277710400288925,
+   "completion_tokens": 242,
+   "decode_tok_s": 66.19382522135257,
+   "tokens_per_step": 3.4857142857142858,
+   "id": "en-111",
+   "lang": "en",
+   "category": "math",
+   "mode": "xhigh",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.1579470639990177,
+   "completion_tokens": 351,
+   "decode_tok_s": 71.99582937429852,
+   "tokens_per_step": 3.795698924731183,
+   "id": "ko-111",
+   "lang": "ko",
+   "category": "math",
+   "mode": "off",
+   "reasoning_hangul": false,
+   "content_hangul": true
+  },
+  {
+   "ttft_s": 0.3002385889994912,
+   "completion_tokens": 262,
+   "decode_tok_s": 66.21813773003599,
+   "tokens_per_step": 3.506666666666667,
+   "id": "ko-111",
+   "lang": "ko",
+   "category": "math",
+   "mode": "xhigh",
+   "reasoning_hangul": false,
+   "content_hangul": true
+  },
+  {
+   "ttft_s": 0.15125061199069023,
+   "completion_tokens": 402,
+   "decode_tok_s": 70.17038270607632,
+   "tokens_per_step": 3.6636363636363636,
+   "id": "en-121",
+   "lang": "en",
+   "category": "coding",
+   "mode": "off",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.267172870982904,
+   "completion_tokens": 1000,
+   "decode_tok_s": 54.65321657085612,
+   "tokens_per_step": 2.895652173913043,
+   "id": "en-121",
+   "lang": "en",
+   "category": "coding",
+   "mode": "xhigh",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.1430063110019546,
+   "completion_tokens": 555,
+   "decode_tok_s": 62.887049727418244,
+   "tokens_per_step": 3.2840236686390534,
+   "id": "ko-121",
+   "lang": "ko",
+   "category": "coding",
+   "mode": "off",
+   "reasoning_hangul": false,
+   "content_hangul": true
+  },
+  {
+   "ttft_s": 0.27569948000018485,
+   "completion_tokens": 1000,
+   "decode_tok_s": 54.65741242852978,
+   "tokens_per_step": 2.878962536023055,
+   "id": "ko-121",
+   "lang": "ko",
+   "category": "coding",
+   "mode": "xhigh",
+   "reasoning_hangul": true,
+   "content_hangul": true
+  },
+  {
+   "ttft_s": 2.3625068709952757,
+   "completion_tokens": 10,
+   "decode_tok_s": 60.34293331837053,
+   "tokens_per_step": 3.0,
+   "id": "en-131",
+   "lang": "en",
+   "category": "extraction",
+   "mode": "off",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 1.294428819004679,
+   "completion_tokens": 68,
+   "decode_tok_s": 57.72156712524368,
+   "tokens_per_step": 3.0454545454545454,
+   "id": "en-131",
+   "lang": "en",
+   "category": "extraction",
+   "mode": "xhigh",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.3770564269798342,
+   "completion_tokens": 10,
+   "decode_tok_s": 89.2559277693762,
+   "tokens_per_step": 4.0,
+   "id": "ko-131",
+   "lang": "ko",
+   "category": "extraction",
+   "mode": "off",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.37986873599584214,
+   "completion_tokens": 126,
+   "decode_tok_s": 57.806912136178084,
+   "tokens_per_step": 3.073170731707317,
+   "id": "ko-131",
+   "lang": "ko",
+   "category": "extraction",
+   "mode": "xhigh",
+   "reasoning_hangul": true,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.16113279000273906,
+   "completion_tokens": 700,
+   "decode_tok_s": 58.52296983419056,
+   "tokens_per_step": 3.0657894736842106,
+   "id": "en-141",
+   "lang": "en",
+   "category": "stem",
+   "mode": "off",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.2659220670175273,
+   "completion_tokens": 514,
+   "decode_tok_s": 61.20130593924199,
+   "tokens_per_step": 3.198757763975155,
+   "id": "en-141",
+   "lang": "en",
+   "category": "stem",
+   "mode": "xhigh",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.14383613999234512,
+   "completion_tokens": 700,
+   "decode_tok_s": 53.14431094969477,
+   "tokens_per_step": 2.6884615384615387,
+   "id": "ko-141",
+   "lang": "ko",
+   "category": "stem",
+   "mode": "off",
+   "reasoning_hangul": false,
+   "content_hangul": true
+  },
+  {
+   "ttft_s": 0.2588013170170598,
+   "completion_tokens": 1000,
+   "decode_tok_s": 57.38225172203447,
+   "tokens_per_step": 2.9269005847953213,
+   "id": "ko-141",
+   "lang": "ko",
+   "category": "stem",
+   "mode": "xhigh",
+   "reasoning_hangul": false,
+   "content_hangul": true
+  },
+  {
+   "ttft_s": 0.1538445329933893,
+   "completion_tokens": 700,
+   "decode_tok_s": 55.131355616926335,
+   "tokens_per_step": 2.8653061224489793,
+   "id": "en-151",
+   "lang": "en",
+   "category": "humanities",
+   "mode": "off",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.2665621300111525,
+   "completion_tokens": 1000,
+   "decode_tok_s": 56.766461683896,
+   "tokens_per_step": 2.929618768328446,
+   "id": "en-151",
+   "lang": "en",
+   "category": "humanities",
+   "mode": "xhigh",
+   "reasoning_hangul": false,
+   "content_hangul": false
+  },
+  {
+   "ttft_s": 0.16054466800414957,
+   "completion_tokens": 700,
+   "decode_tok_s": 52.116657863965415,
+   "tokens_per_step": 2.6490566037735848,
+   "id": "ko-151",
+   "lang": "ko",
+   "category": "humanities",
+   "mode": "off",
+   "reasoning_hangul": false,
+   "content_hangul": true
+  },
+  {
+   "ttft_s": 0.27619285898981616,
+   "completion_tokens": 1000,
+   "decode_tok_s": 50.35951975453594,
+   "tokens_per_step": 2.564102564102564,
+   "id": "ko-151",
+   "lang": "ko",
+   "category": "humanities",
+   "mode": "xhigh",
+   "reasoning_hangul": false,
+   "content_hangul": true
+  }
+ ],
+ "list": {
+  "size": 92352,
+  "v16b_share_pct": 100,
+  "draft_head_mib": 229.0
+ }
+}

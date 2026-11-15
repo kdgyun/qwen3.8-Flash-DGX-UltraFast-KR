@@ -1,8 +1,22 @@
-case,thinking,v16b_tok_s,v16b_ko_tok_s,change_pct,v16b_tokens_per_step,v16b_ko_tokens_per_step
-en_code_think,low,64.2,61.2,-5,3.23,3.09
-en_code_nothink,off,66.9,66.1,-1,3.38,3.36
-ko_explain_think,low,40.7,48.9,+20,2.05,2.45
-ko_explain_nothink,off,31.2,48.2,+54,1.57,2.39
-ko_report_think,low,32.0,54.5,+70,1.64,2.76
-ko_report_nothink,off,25.9,49.6,+92,1.32,2.46
-en_copy_1stream,low,74.5,74.1,-1,3.97,3.97
+section,condition,unit,ultrafast,ultrafast_kr,change_pct
+Single request,Korean non-think,tok/s,35.5,57.4,61.5
+Single request,Korean think xhigh,tok/s,40.4,54.3,34.4
+Single request,English non-think,tok/s,56.5,59.2,4.7
+Single request,English think xhigh,tok/s,52.0,56.7,8.9
+Single request,"Coding, English answer",tok/s,56.3,61.9,9.9
+Single request,"Coding, Korean answer",tok/s,46.8,59.8,27.8
+Single request,Function calling,tok/s,54.7,64.3,17.4
+Single request,Coding and function calling,tok/s,52.6,61.7,17.4
+Single request,Coding agent,tok/s,59.4,62.9,5.9
+Single request,Copy-heavy,tok/s,73.9,72.8,-1.5
+8 parallel requests,Korean non-think,tok/s,89.9,148.1,64.8
+8 parallel requests,Korean think xhigh,tok/s,100.0,144.4,44.4
+8 parallel requests,English non-think,tok/s,147.3,157.3,6.8
+8 parallel requests,English think xhigh,tok/s,129.9,145.2,11.7
+8 parallel requests,Coding and function calling,tok/s,140.4,162.1,15.4
+8 parallel requests,Coding agent,tok/s,103.0,153.0,48.6
+"Next turn, time to first token",Coding agent,s,0.742,0.478,-35.6
+"Next turn, time to first token",Korean chat,s,0.689,0.513,-25.5
+"Cold long input, time to first token",29.5K tokens,s,13.369,13.442,0.6
+"Cold long input, time to first token",59K tokens,s,27.294,27.611,1.2
+"Cold long input, time to first token",118K tokens,s,57.106,57.492,0.7

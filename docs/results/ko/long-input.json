@@ -1,0 +1,125 @@
+{
+ "note": "Cold long input: random English text, non-think, 8 output tokens, two warm-up requests of 29.5K tokens, then two requests per length; time to first token. UltraFast measured 2026-11-13 and UltraFast-KR 2026-11-15, on two GB10 units with the same image and settings. one GB10, image qwen38-flash-dgx:iter6d-20260910, MTP depth 3. Numbers only.",
+ "ultrafast": {
+  "config": "UltraFast v16b (recipe/config/v16b: original MTP drafter, 65,536-id draft vocabulary)",
+  "warmup": [
+   {
+    "prompt_tokens": 29446,
+    "ttft_s": 16.764297581999926,
+    "total_s": 16.80986041899996,
+    "completion_tokens": 2
+   },
+   {
+    "prompt_tokens": 29485,
+    "ttft_s": 13.335792873000173,
+    "total_s": 13.375736795000194,
+    "completion_tokens": 2
+   }
+  ],
+  "runs": {
+   "29.5K": [
+    {
+     "prompt_tokens": 29458,
+     "ttft_s": 13.380352228999982,
+     "total_s": 13.419419959000152,
+     "completion_tokens": 2
+    },
+    {
+     "prompt_tokens": 29458,
+     "ttft_s": 13.35734706599942,
+     "total_s": 13.398155635999501,
+     "completion_tokens": 2
+    }
+   ],
+   "59K": [
+    {
+     "prompt_tokens": 58888,
+     "ttft_s": 27.281981681000616,
+     "total_s": 27.310297899000943,
+     "completion_tokens": 2
+    },
+    {
+     "prompt_tokens": 58853,
+     "ttft_s": 27.30596307199994,
+     "total_s": 27.344168368999817,
+     "completion_tokens": 2
+    }
+   ],
+   "118K": [
+    {
+     "prompt_tokens": 117833,
+     "ttft_s": 57.16737049400035,
+     "total_s": 57.182300051999846,
+     "completion_tokens": 2
+    },
+    {
+     "prompt_tokens": 117754,
+     "ttft_s": 57.04556106000018,
+     "total_s": 57.05110238099951,
+     "completion_tokens": 2
+    }
+   ]
+  }
+ },
+ "ultrafast-kr": {
+  "config": "UltraFast-KR (recipe/config/v16b-ko: retrained MTP drafter, 92,352-id draft vocabulary, --prefix-match-unit 64)",
+  "warmup": [
+   {
+    "prompt_tokens": 29456,
+    "ttft_s": 14.860095361014828,
+    "total_s": 14.902638922008919,
+    "completion_tokens": 2
+   },
+   {
+    "prompt_tokens": 29473,
+    "ttft_s": 13.48661319600069,
+    "total_s": 13.529176095995354,
+    "completion_tokens": 2
+   }
+  ],
+  "runs": {
+   "29.5K": [
+    {
+     "prompt_tokens": 29453,
+     "ttft_s": 13.477382098993985,
+     "total_s": 13.51937339399592,
+     "completion_tokens": 2
+    },
+    {
+     "prompt_tokens": 29383,
+     "ttft_s": 13.40737475597416,
+     "total_s": 13.448882133001462,
+     "completion_tokens": 2
+    }
+   ],
+   "59K": [
+    {
+     "prompt_tokens": 58876,
+     "ttft_s": 27.633279948000563,
+     "total_s": 27.667039983003633,
+     "completion_tokens": 2
+    },
+    {
+     "prompt_tokens": 58966,
+     "ttft_s": 27.588087640004233,
+     "total_s": 27.626046014018357,
+     "completion_tokens": 2
+    }
+   ],
+   "118K": [
+    {
+     "prompt_tokens": 117780,
+     "ttft_s": 57.545032912981696,
+     "total_s": 57.559325173002435,
+     "completion_tokens": 2
+    },
+    {
+     "prompt_tokens": 117775,
+     "ttft_s": 57.43928733599023,
+     "total_s": 57.449513126019156,
+     "completion_tokens": 2
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,575 @@
+{
+ "note": "Next-turn replay after a fresh server start and three warm-up requests: the 14 agent prompts of bench_code cut at every assistant turn and sent in order as growing prompts to /v1/completions, then one 8-turn Korean chat built from the first KoMT-Bench questions with fixed answers, sent with the history to /v1/chat/completions. Temperature 0, 16 output tokens. turn 0 is the first request of a session. cached_tokens is null where the server ran without --enable-prompt-tokens-details. Numbers only. one GB10, image qwen38-flash-dgx:iter6d-20260910, MTP depth 3, UltraFast-KR (recipe/config/v16b-ko: retrained MTP drafter, 92,352-id draft vocabulary, --prefix-match-unit 64), measured 2026-11-16.",
+ "rows": [
+  {
+   "session": "q2-02713",
+   "kind": "agent",
+   "turn": 0,
+   "prompt_tokens": 3997,
+   "cached_tokens": null,
+   "ttft_s": 4.468640434002737,
+   "total_s": 4.670818690006854,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02736",
+   "kind": "agent",
+   "turn": 0,
+   "prompt_tokens": 2963,
+   "cached_tokens": null,
+   "ttft_s": 1.7320763360185083,
+   "total_s": 1.9345381740131415,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02736",
+   "kind": "agent",
+   "turn": 1,
+   "prompt_tokens": 4699,
+   "cached_tokens": null,
+   "ttft_s": 2.399172853009077,
+   "total_s": 2.701195267989533,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02741",
+   "kind": "agent",
+   "turn": 0,
+   "prompt_tokens": 2509,
+   "cached_tokens": null,
+   "ttft_s": 1.5320865829999093,
+   "total_s": 1.7892398749827407,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02741",
+   "kind": "agent",
+   "turn": 1,
+   "prompt_tokens": 2615,
+   "cached_tokens": null,
+   "ttft_s": 0.8160517569922376,
+   "total_s": 1.1283140160085168,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02741",
+   "kind": "agent",
+   "turn": 2,
+   "prompt_tokens": 2996,
+   "cached_tokens": null,
+   "ttft_s": 0.5417338450206444,
+   "total_s": 0.7955923200061079,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02741",
+   "kind": "agent",
+   "turn": 3,
+   "prompt_tokens": 3223,
+   "cached_tokens": null,
+   "ttft_s": 0.44490027698338963,
+   "total_s": 0.8061017819854897,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02855",
+   "kind": "agent",
+   "turn": 0,
+   "prompt_tokens": 2022,
+   "cached_tokens": null,
+   "ttft_s": 1.3310432050202508,
+   "total_s": 1.5831897550087888,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02855",
+   "kind": "agent",
+   "turn": 1,
+   "prompt_tokens": 2381,
+   "cached_tokens": null,
+   "ttft_s": 0.44092789801652543,
+   "total_s": 0.7504104260005988,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02855",
+   "kind": "agent",
+   "turn": 2,
+   "prompt_tokens": 3787,
+   "cached_tokens": null,
+   "ttft_s": 1.090212972019799,
+   "total_s": 1.2998277489969041,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02855",
+   "kind": "agent",
+   "turn": 3,
+   "prompt_tokens": 5434,
+   "cached_tokens": null,
+   "ttft_s": 1.4146413070266135,
+   "total_s": 1.7055365740088746,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02855",
+   "kind": "agent",
+   "turn": 4,
+   "prompt_tokens": 5646,
+   "cached_tokens": null,
+   "ttft_s": 0.39626892999513075,
+   "total_s": 0.6007641069882084,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02855",
+   "kind": "agent",
+   "turn": 5,
+   "prompt_tokens": 5940,
+   "cached_tokens": null,
+   "ttft_s": 0.4779140620084945,
+   "total_s": 0.7348566580039915,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02875",
+   "kind": "agent",
+   "turn": 0,
+   "prompt_tokens": 2037,
+   "cached_tokens": null,
+   "ttft_s": 1.3631207519792952,
+   "total_s": 1.5719220099854283,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02875",
+   "kind": "agent",
+   "turn": 1,
+   "prompt_tokens": 2169,
+   "cached_tokens": null,
+   "ttft_s": 0.8932804350042716,
+   "total_s": 1.0929566340055317,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02875",
+   "kind": "agent",
+   "turn": 2,
+   "prompt_tokens": 2410,
+   "cached_tokens": null,
+   "ttft_s": 0.4650107509805821,
+   "total_s": 0.6727638369775377,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02875",
+   "kind": "agent",
+   "turn": 3,
+   "prompt_tokens": 2498,
+   "cached_tokens": null,
+   "ttft_s": 0.6169266549986787,
+   "total_s": 0.9638803669949993,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02875",
+   "kind": "agent",
+   "turn": 4,
+   "prompt_tokens": 2666,
+   "cached_tokens": null,
+   "ttft_s": 0.35962524500791915,
+   "total_s": 0.6080891479796264,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02945",
+   "kind": "agent",
+   "turn": 0,
+   "prompt_tokens": 2067,
+   "cached_tokens": null,
+   "ttft_s": 1.329413118015509,
+   "total_s": 1.6201660280057695,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02945",
+   "kind": "agent",
+   "turn": 1,
+   "prompt_tokens": 3674,
+   "cached_tokens": null,
+   "ttft_s": 1.1812281250022352,
+   "total_s": 1.4233387660060544,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02945",
+   "kind": "agent",
+   "turn": 2,
+   "prompt_tokens": 3866,
+   "cached_tokens": null,
+   "ttft_s": 0.3668509130075108,
+   "total_s": 0.6053279380139429,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02945",
+   "kind": "agent",
+   "turn": 3,
+   "prompt_tokens": 4186,
+   "cached_tokens": null,
+   "ttft_s": 0.46093784301774576,
+   "total_s": 0.6576175100053661,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02945",
+   "kind": "agent",
+   "turn": 4,
+   "prompt_tokens": 4415,
+   "cached_tokens": null,
+   "ttft_s": 0.4643113420170266,
+   "total_s": 0.7271827509975992,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02990",
+   "kind": "agent",
+   "turn": 0,
+   "prompt_tokens": 1959,
+   "cached_tokens": null,
+   "ttft_s": 1.3029043170099612,
+   "total_s": 1.5058708029973786,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02990",
+   "kind": "agent",
+   "turn": 1,
+   "prompt_tokens": 2128,
+   "cached_tokens": null,
+   "ttft_s": 0.5298430699913297,
+   "total_s": 0.7298390959913377,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02990",
+   "kind": "agent",
+   "turn": 2,
+   "prompt_tokens": 2380,
+   "cached_tokens": null,
+   "ttft_s": 0.40238463299465366,
+   "total_s": 0.6684450070024468,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02990",
+   "kind": "agent",
+   "turn": 3,
+   "prompt_tokens": 3640,
+   "cached_tokens": null,
+   "ttft_s": 1.1024650250037666,
+   "total_s": 1.4390377690142486,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-02990",
+   "kind": "agent",
+   "turn": 4,
+   "prompt_tokens": 4042,
+   "cached_tokens": null,
+   "ttft_s": 0.46955043901107274,
+   "total_s": 0.7290567840100266,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03030",
+   "kind": "agent",
+   "turn": 0,
+   "prompt_tokens": 2939,
+   "cached_tokens": null,
+   "ttft_s": 1.7806851610075682,
+   "total_s": 1.9849830720049795,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03030",
+   "kind": "agent",
+   "turn": 1,
+   "prompt_tokens": 4441,
+   "cached_tokens": null,
+   "ttft_s": 1.168091985018691,
+   "total_s": 1.4261495580140036,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03030",
+   "kind": "agent",
+   "turn": 2,
+   "prompt_tokens": 5597,
+   "cached_tokens": null,
+   "ttft_s": 1.0079940450086724,
+   "total_s": 1.2434730360109825,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03080",
+   "kind": "agent",
+   "turn": 0,
+   "prompt_tokens": 1945,
+   "cached_tokens": null,
+   "ttft_s": 1.2630772549891844,
+   "total_s": 1.468023772991728,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03080",
+   "kind": "agent",
+   "turn": 1,
+   "prompt_tokens": 2090,
+   "cached_tokens": null,
+   "ttft_s": 0.3648986949992832,
+   "total_s": 0.569936988002155,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03080",
+   "kind": "agent",
+   "turn": 2,
+   "prompt_tokens": 2224,
+   "cached_tokens": null,
+   "ttft_s": 0.3971306169987656,
+   "total_s": 0.6588201979757287,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03080",
+   "kind": "agent",
+   "turn": 3,
+   "prompt_tokens": 4781,
+   "cached_tokens": null,
+   "ttft_s": 1.720676676981384,
+   "total_s": 1.929946985997958,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03201",
+   "kind": "agent",
+   "turn": 0,
+   "prompt_tokens": 329,
+   "cached_tokens": null,
+   "ttft_s": 0.43215047699050047,
+   "total_s": 0.6381665650114883,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03201",
+   "kind": "agent",
+   "turn": 1,
+   "prompt_tokens": 884,
+   "cached_tokens": null,
+   "ttft_s": 0.796606816991698,
+   "total_s": 1.0045737359905615,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03201",
+   "kind": "agent",
+   "turn": 2,
+   "prompt_tokens": 1485,
+   "cached_tokens": null,
+   "ttft_s": 0.589546749019064,
+   "total_s": 0.8483345819986425,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03211",
+   "kind": "agent",
+   "turn": 0,
+   "prompt_tokens": 870,
+   "cached_tokens": null,
+   "ttft_s": 0.6881526770011988,
+   "total_s": 0.9462381009943783,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03211",
+   "kind": "agent",
+   "turn": 1,
+   "prompt_tokens": 1116,
+   "cached_tokens": null,
+   "ttft_s": 0.43304738399456255,
+   "total_s": 0.6653119959810283,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03211",
+   "kind": "agent",
+   "turn": 2,
+   "prompt_tokens": 1543,
+   "cached_tokens": null,
+   "ttft_s": 0.45314310598769225,
+   "total_s": 0.7132615209848154,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03250",
+   "kind": "agent",
+   "turn": 0,
+   "prompt_tokens": 465,
+   "cached_tokens": null,
+   "ttft_s": 0.4968171729997266,
+   "total_s": 0.705858702014666,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03250",
+   "kind": "agent",
+   "turn": 1,
+   "prompt_tokens": 1208,
+   "cached_tokens": null,
+   "ttft_s": 0.6871927629981656,
+   "total_s": 0.9424165560049005,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03250",
+   "kind": "agent",
+   "turn": 2,
+   "prompt_tokens": 1344,
+   "cached_tokens": null,
+   "ttft_s": 0.3202461719920393,
+   "total_s": 0.585687507991679,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03264",
+   "kind": "agent",
+   "turn": 0,
+   "prompt_tokens": 918,
+   "cached_tokens": null,
+   "ttft_s": 0.6756411340029445,
+   "total_s": 0.9708266259985976,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03264",
+   "kind": "agent",
+   "turn": 1,
+   "prompt_tokens": 1238,
+   "cached_tokens": null,
+   "ttft_s": 0.42768868198618293,
+   "total_s": 0.6345833709929138,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03283",
+   "kind": "agent",
+   "turn": 0,
+   "prompt_tokens": 755,
+   "cached_tokens": null,
+   "ttft_s": 0.6510587740049232,
+   "total_s": 0.8940123599895742,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03283",
+   "kind": "agent",
+   "turn": 1,
+   "prompt_tokens": 1494,
+   "cached_tokens": null,
+   "ttft_s": 0.6382065959915053,
+   "total_s": 0.8931782339932397,
+   "completion_tokens": 16
+  },
+  {
+   "session": "q2-03283",
+   "kind": "agent",
+   "turn": 2,
+   "prompt_tokens": 1669,
+   "cached_tokens": null,
+   "ttft_s": 0.4777507309918292,
+   "total_s": 0.6850059959979262,
+   "completion_tokens": 16
+  },
+  {
+   "session": "ko-chat",
+   "kind": "chat",
+   "turn": 0,
+   "prompt_tokens": 50,
+   "cached_tokens": null,
+   "ttft_s": 0.17727302500861697,
+   "total_s": 0.5030590390088037,
+   "completion_tokens": 16
+  },
+  {
+   "session": "ko-chat",
+   "kind": "chat",
+   "turn": 1,
+   "prompt_tokens": 497,
+   "cached_tokens": null,
+   "ttft_s": 0.5051741120114457,
+   "total_s": 0.9838767950132024,
+   "completion_tokens": 16
+  },
+  {
+   "session": "ko-chat",
+   "kind": "chat",
+   "turn": 2,
+   "prompt_tokens": 941,
+   "cached_tokens": null,
+   "ttft_s": 0.5557535770058166,
+   "total_s": 0.8547427339944988,
+   "completion_tokens": 16
+  },
+  {
+   "session": "ko-chat",
+   "kind": "chat",
+   "turn": 3,
+   "prompt_tokens": 1204,
+   "cached_tokens": null,
+   "ttft_s": 0.42892993800342083,
+   "total_s": 0.8091159260075074,
+   "completion_tokens": 16
+  },
+  {
+   "session": "ko-chat",
+   "kind": "chat",
+   "turn": 4,
+   "prompt_tokens": 1642,
+   "cached_tokens": null,
+   "ttft_s": 0.5130605819867924,
+   "total_s": 0.7632389719947241,
+   "completion_tokens": 16
+  },
+  {
+   "session": "ko-chat",
+   "kind": "chat",
+   "turn": 5,
+   "prompt_tokens": 2225,
+   "cached_tokens": null,
+   "ttft_s": 0.6090895509987604,
+   "total_s": 0.7643494560034014,
+   "completion_tokens": 10
+  },
+  {
+   "session": "ko-chat",
+   "kind": "chat",
+   "turn": 6,
+   "prompt_tokens": 2272,
+   "cached_tokens": null,
+   "ttft_s": 0.30424705299083143,
+   "total_s": 0.6316776429885067,
+   "completion_tokens": 16
+  },
+  {
+   "session": "ko-chat",
+   "kind": "chat",
+   "turn": 7,
+   "prompt_tokens": 2726,
+   "cached_tokens": null,
+   "ttft_s": 0.5167957090015989,
+   "total_s": 0.918234011012828,
+   "completion_tokens": 16
+  }
+ ]
+}

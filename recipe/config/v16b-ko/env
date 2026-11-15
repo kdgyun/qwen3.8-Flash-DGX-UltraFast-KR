@@ -1,10 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
-# KR edition: same as recipe/config/v16b/env except PORT, which publishes the API on the
-# loopback interface only (reach it from another machine through an SSH tunnel). Set
-# PORT='8000' to publish it on every interface as v16b does; the API has no authentication.
-# The loopback address is assembled at launch time.
+# KR edition (UltraFast-KR): same as recipe/config/v16b/env except MODEL_DIR, EXTRA and PORT.
+# MODEL_DIR is the drafter directory that recipe/build/model/build-ko.sh builds with the
+# retrained MTP drafter. EXTRA adds --prefix-match-unit 64, so the prefix cache reuses a
+# matching prompt prefix in 64-token units instead of whole 1,600-token attention blocks.
+# PORT publishes the API on the loopback interface only (reach it from another machine
+# through an SSH tunnel). Set PORT='8000' to publish it on every interface as v16b does; the
+# API has no authentication. The loopback address is assembled at launch time.
 NAME='qwen38-flash'
-MODEL_DIR="$HOME/models/Qwen3.8-Flash-Next-W4A16-AutoRound-hybrid-mtpdense-g32"
+MODEL_DIR="$HOME/models/Qwen3.8-Flash-Next-W4A16-AutoRound-hybrid-mtpdense-g32-ko"
 TABLE_DIR="$HOME/models/ple-table-fp8"
 PORT="$(printf '%d.%d.%d.%d' 127 0 0 1):8000"
 SERVED_NAME='qwen'
@@ -15,7 +18,7 @@ KV_BYTES='16g'
 SEQS='8'
 MTP='3'
 CTX='262144'
-EXTRA='--enable-prompt-tokens-details'
+EXTRA='--enable-prompt-tokens-details --prefix-match-unit 64'
 LOAD_FORMAT='fastsafetensors'
 CC=''
 PREWARM='1'
