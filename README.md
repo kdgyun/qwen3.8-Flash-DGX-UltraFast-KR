@@ -40,7 +40,24 @@ A Qwen3.8-Flash-Next serving recipe optimized for Korean and coding-agent worklo
 | Coding agent | 0.742 | **0.478** | **−35.6%** |
 | Korean chat | 0.689 | **0.513** | **−25.5%** |
 
-**Throughput by concurrent streams** (copy-heavy, peak of three rounds per stream count, tok/s)
+**Chat throughput by concurrent streams** (requests sent back to back, total from 8 s to 48 s, tok/s)
+
+<p align="center"><img src="docs/assets/ko/chat-streams.png" alt="English and Korean chat throughput of UltraFast and UltraFast-KR at one through eight concurrent streams, non-think and think xhigh" width="100%"></p>
+
+| Streams | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| UltraFast, Korean, non-think | 24.6 | 44.6 | 61.5 | 73.7 | 76.7 | 83.8 | 86.9 | 95.3 |
+| **UltraFast-KR, Korean, non-think** | **51.0** | **77.3** | **92.2** | **116.2** | **124.6** | **137.2** | **139.8** | **152.3** |
+| UltraFast, English, non-think | 54.9 | 79.0 | 96.7 | 109.2 | 124.2 | 133.3 | 140.1 | 148.4 |
+| UltraFast-KR, English, non-think | 54.7 | 85.1 | 99.6 | 120.7 | 127.6 | 138.8 | 150.6 | 156.2 |
+| UltraFast, Korean, think xhigh | 27.8 | 53.4 | 53.8 | 80.5 | 92.2 | 94.2 | 102.3 | 94.0 |
+| **UltraFast-KR, Korean, think xhigh** | **48.0** | **68.5** | **87.6** | **100.9** | **109.0** | **127.9** | **137.5** | **141.1** |
+| UltraFast, English, think xhigh | 44.8 | 68.5 | 80.1 | 96.1 | 106.5 | 119.7 | 123.2 | 136.4 |
+| UltraFast-KR, English, think xhigh | 49.2 | 73.2 | 89.0 | 104.9 | 121.1 | 125.3 | 139.6 | 146.6 |
+
+Measured with the MT-Bench and KoMT-Bench questions (`bench_iq.py --streams 1,2,3,4,5,6,7,8`). At eight streams Korean is 50.1 to 59.8% faster and English 5.2 to 7.4% faster.
+
+**Copy-heavy throughput by concurrent streams** (peak of three rounds per stream count, tok/s)
 
 <p align="center"><img src="docs/assets/ko/streams.png" alt="English and Korean copy-heavy throughput of UltraFast and UltraFast-KR at one through eight concurrent streams" width="100%"></p>
 

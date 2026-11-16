@@ -1,0 +1,368 @@
+{
+ "note": "recipe/benchmarks/bench_iq.py --no-single --streams 1,2,3,4,5,6,7,8 --parallel en-off,ko-off,en-xhigh,ko-xhigh: for each worker count, workers send the MT-Bench (English) or KoMT-Bench (Korean) questions back to back and the tokens generated from 8 s to 48 s give the total throughput; non-think up to 700 tokens, think xhigh up to 1,000. One GB10 (image qwen38-flash-dgx:iter6d-20260910, MTP depth 3), measured 2026-11-16. UltraFast v16b (recipe/config/v16b: original MTP drafter, 65,536-id draft vocabulary). Numbers only.",
+ "label": "ultrafast",
+ "modes": [
+  [
+   "off",
+   700
+  ],
+  [
+   "xhigh",
+   1000
+  ]
+ ],
+ "parallel": [
+  {
+   "lang": "en",
+   "mode": "off",
+   "streams": 1,
+   "window_s": 40.0,
+   "tokens": 2195,
+   "tok_s": 54.875,
+   "tokens_per_step": 2.8311855670103094,
+   "requests": 6,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "off",
+   "streams": 1,
+   "window_s": 40.0,
+   "tokens": 985,
+   "tok_s": 24.625,
+   "tokens_per_step": 1.2657252888318355,
+   "requests": 2,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "xhigh",
+   "streams": 1,
+   "window_s": 40.0,
+   "tokens": 1793,
+   "tok_s": 44.825,
+   "tokens_per_step": 2.3285714285714283,
+   "requests": 5,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "xhigh",
+   "streams": 1,
+   "window_s": 40.0,
+   "tokens": 1111,
+   "tok_s": 27.775,
+   "tokens_per_step": 1.4304123711340206,
+   "requests": 2,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "off",
+   "streams": 2,
+   "window_s": 40.0,
+   "tokens": 3161,
+   "tok_s": 79.025,
+   "tokens_per_step": 2.893053016453382,
+   "requests": 10,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "off",
+   "streams": 2,
+   "window_s": 40.0,
+   "tokens": 1783,
+   "tok_s": 44.575,
+   "tokens_per_step": 1.5548780487804879,
+   "requests": 6,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "xhigh",
+   "streams": 2,
+   "window_s": 40.0,
+   "tokens": 2742,
+   "tok_s": 68.55,
+   "tokens_per_step": 2.405263157894737,
+   "requests": 6,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "xhigh",
+   "streams": 2,
+   "window_s": 40.0,
+   "tokens": 2137,
+   "tok_s": 53.425,
+   "tokens_per_step": 1.87215411558669,
+   "requests": 4,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "off",
+   "streams": 3,
+   "window_s": 40.0,
+   "tokens": 3869,
+   "tok_s": 96.725,
+   "tokens_per_step": 2.9377372817008354,
+   "requests": 14,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "off",
+   "streams": 3,
+   "window_s": 40.0,
+   "tokens": 2461,
+   "tok_s": 61.525,
+   "tokens_per_step": 1.7663082437275985,
+   "requests": 8,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "xhigh",
+   "streams": 3,
+   "window_s": 40.0,
+   "tokens": 3205,
+   "tok_s": 80.125,
+   "tokens_per_step": 2.366051660516605,
+   "requests": 10,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "xhigh",
+   "streams": 3,
+   "window_s": 40.0,
+   "tokens": 2153,
+   "tok_s": 53.825,
+   "tokens_per_step": 1.5474137931034484,
+   "requests": 5,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "off",
+   "streams": 4,
+   "window_s": 40.0,
+   "tokens": 4369,
+   "tok_s": 109.225,
+   "tokens_per_step": 2.861437908496732,
+   "requests": 14,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "off",
+   "streams": 4,
+   "window_s": 40.0,
+   "tokens": 2946,
+   "tok_s": 73.65,
+   "tokens_per_step": 1.8048929663608564,
+   "requests": 9,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "xhigh",
+   "streams": 4,
+   "window_s": 40.0,
+   "tokens": 3844,
+   "tok_s": 96.1,
+   "tokens_per_step": 2.4465648854961835,
+   "requests": 9,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "xhigh",
+   "streams": 4,
+   "window_s": 40.0,
+   "tokens": 3221,
+   "tok_s": 80.525,
+   "tokens_per_step": 2.052832590706556,
+   "requests": 7,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "off",
+   "streams": 5,
+   "window_s": 40.0,
+   "tokens": 4969,
+   "tok_s": 124.225,
+   "tokens_per_step": 3.0121065375302662,
+   "requests": 17,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "off",
+   "streams": 5,
+   "window_s": 40.0,
+   "tokens": 3068,
+   "tok_s": 76.7,
+   "tokens_per_step": 1.7320924985899606,
+   "requests": 10,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "xhigh",
+   "streams": 5,
+   "window_s": 40.0,
+   "tokens": 4259,
+   "tok_s": 106.475,
+   "tokens_per_step": 2.477881257275902,
+   "requests": 12,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "xhigh",
+   "streams": 5,
+   "window_s": 40.0,
+   "tokens": 3689,
+   "tok_s": 92.225,
+   "tokens_per_step": 2.145264381173736,
+   "requests": 9,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "off",
+   "streams": 6,
+   "window_s": 40.0,
+   "tokens": 5333,
+   "tok_s": 133.325,
+   "tokens_per_step": 2.987136465324385,
+   "requests": 20,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "off",
+   "streams": 6,
+   "window_s": 40.0,
+   "tokens": 3351,
+   "tok_s": 83.775,
+   "tokens_per_step": 1.7392431311560395,
+   "requests": 13,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "xhigh",
+   "streams": 6,
+   "window_s": 40.0,
+   "tokens": 4787,
+   "tok_s": 119.675,
+   "tokens_per_step": 2.570048309178744,
+   "requests": 13,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "xhigh",
+   "streams": 6,
+   "window_s": 40.0,
+   "tokens": 3770,
+   "tok_s": 94.25,
+   "tokens_per_step": 2.014957264957265,
+   "requests": 10,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "off",
+   "streams": 7,
+   "window_s": 40.0,
+   "tokens": 5603,
+   "tok_s": 140.075,
+   "tokens_per_step": 2.924843423799582,
+   "requests": 18,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "off",
+   "streams": 7,
+   "window_s": 40.0,
+   "tokens": 3476,
+   "tok_s": 86.9,
+   "tokens_per_step": 1.6750120365912373,
+   "requests": 11,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "xhigh",
+   "streams": 7,
+   "window_s": 40.0,
+   "tokens": 4929,
+   "tok_s": 123.225,
+   "tokens_per_step": 2.5269092772936954,
+   "requests": 14,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "xhigh",
+   "streams": 7,
+   "window_s": 40.0,
+   "tokens": 4093,
+   "tok_s": 102.325,
+   "tokens_per_step": 2.069732187973724,
+   "requests": 11,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "off",
+   "streams": 8,
+   "window_s": 40.0,
+   "tokens": 5936,
+   "tok_s": 148.4,
+   "tokens_per_step": 2.9338598223099703,
+   "requests": 19,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "off",
+   "streams": 8,
+   "window_s": 40.0,
+   "tokens": 3812,
+   "tok_s": 95.3,
+   "tokens_per_step": 1.7232505643340859,
+   "requests": 13,
+   "errors": 0
+  },
+  {
+   "lang": "en",
+   "mode": "xhigh",
+   "streams": 8,
+   "window_s": 40.0,
+   "tokens": 5458,
+   "tok_s": 136.45,
+   "tokens_per_step": 2.590132827324478,
+   "requests": 14,
+   "errors": 0
+  },
+  {
+   "lang": "ko",
+   "mode": "xhigh",
+   "streams": 8,
+   "window_s": 40.0,
+   "tokens": 3761,
+   "tok_s": 94.025,
+   "tokens_per_step": 1.777882797731569,
+   "requests": 12,
+   "errors": 0
+  }
+ ]
+}

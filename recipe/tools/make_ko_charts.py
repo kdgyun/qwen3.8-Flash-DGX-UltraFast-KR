@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """KR edition: compare UltraFast and UltraFast-KR from the numbers in docs/results/ko.
 
-Writes docs/results/ko/summary.csv, docs/assets/ko/ultrafast-kr.png and docs/assets/ko/streams.png.
+Writes docs/results/ko/summary.csv and docs/assets/ko/{ultrafast-kr,streams,chat-streams}.png.
 Run: uv run --with matplotlib --with SciencePlots python recipe/tools/make_ko_charts.py
 """
 
@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "docs/results/ko"
 PNG = ROOT / "docs/assets/ko/ultrafast-kr.png"
 PNG_STREAMS = ROOT / "docs/assets/ko/streams.png"
+PNG_CHAT = ROOT / "docs/assets/ko/chat-streams.png"
 CONFIGS = [("ultrafast", "UltraFast (baseline)", "#C8C8C8"), ("ultrafast-kr", "UltraFast-KR", "#404040")]
 CHAT = [("ko", "off", "Korean non-think", "Korean\nnon-think"), ("ko", "xhigh", "Korean think xhigh", "Korean\nthink xhigh"),
         ("en", "off", "English non-think", "English\nnon-think"), ("en", "xhigh", "English think xhigh", "English\nthink xhigh")]
@@ -35,6 +36,7 @@ CODE = [(("code", "code_ko", "func"), "Coding and function calling", "Coding &\n
 CODE_PARTS = [(("code",), "Coding, English answer"), (("code_ko",), "Coding, Korean answer"), (("func",), "Function calling")]
 LANGS = [("en", "English", "EN"), ("ko", "Korean", "KO")]
 STREAMS = range(1, 9)
+MODES = [("off", "non-think"), ("xhigh", "think xhigh")]
 LICENSE = "SPDX-FileCopyrightText: 2026 kdgyun\nSPDX-License-Identifier: Apache-2.0\n"
 
 
@@ -62,6 +64,12 @@ def collect(tag: str) -> list[tuple[str, str, str, float]]:
         summary = load(f"copy-streams-{tag}-{lang}.json")["summary"]
         for n in STREAMS:
             out.append(("Copy-heavy peak decode", f"{name}, {n} stream{'s' if n > 1 else ''}", "tok/s", summary[str(n)]["window_tok_s"]["peak"]))
+    chat = load(f"chat-streams-{tag}.json")["parallel"]
+    for mode, mname in MODES:
+        for lang, name, _ in LANGS:
+            for n in STREAMS:
+                out.append((f"Chat total throughput, {mname}", f"{name}, {n} stream{'s' if n > 1 else ''}", "tok/s",
+                            next(p["tok_s"] for p in chat if p["lang"] == lang and p["mode"] == mode and p["streams"] == n)))
     return out
 
 
@@ -160,5 +168,36 @@ ax.legend(loc="upper left", ncol=2, handlelength=2.6, frameon=False)
 fig.suptitle("UltraFast-KR vs UltraFast", x=0.01, y=0.995, ha="left", va="top", fontsize=9, fontweight="bold")
 fig.tight_layout(pad=0.5)
 save(fig, PNG_STREAMS)
+
+# ---- concurrent streams, chat (bench_iq.py parallel phase at 1 to 8 workers) ----
+fig, axes = plt.subplots(1, 2, figsize=(7.16, 2.9), sharey=True)
+for ax, (mode, mname), letter in zip(axes, MODES, "ab"):
+    section = f"Chat total throughput, {mname}"
+    ends = []
+    for tag, label, _ in CONFIGS:
+        for lang, name, short in LANGS:
+            ys = [pick(tag, section, f"{name}, {n} stream{'s' if n > 1 else ''}") for n in STREAMS]
+            color, ls, mk = STYLE[tag, lang]
+            ax.plot(list(STREAMS), ys, color=color, linestyle=ls, marker=mk, markersize=3.2, markerfacecolor="white",
+                    markeredgecolor=color, linewidth=1.1, label=f"{label.split(' (')[0]} {short}", zorder=3)
+            if tag == "ultrafast-kr":  # change at eight streams, next to the UltraFast-KR line end
+                base = pick("ultrafast", section, f"{name}, 8 streams")
+                ends.append([ys[-1], MINUS(f"{change(base, ys[-1]):+.1f}%")])
+    ends.sort()
+    if len(ends) == 2 and ends[1][0] - ends[0][0] < 14:  # keep the two labels apart
+        mid = (ends[0][0] + ends[1][0]) / 2
+        ends[0][0], ends[1][0] = mid - 7, mid + 7
+    for y, txt in ends:
+        ax.text(8.18, y, txt, ha="left", va="center", fontsize=6.5, fontweight="bold")
+    ax.set_xticks(list(STREAMS)); ax.xaxis.set_minor_locator(NullLocator())
+    ax.set_xlim(0.6, 9.3)
+    ax.set_xlabel("Concurrent streams")
+    ax.set_title(f"({letter}) Chat, {mname}: total throughput ↑", loc="left")
+axes[0].set_ylabel("tok/s"); axes[0].set_ylim(0, max(l.get_ydata().max() for ax in axes for l in ax.get_lines()) * 1.1)
+handles, labels_ = axes[0].get_legend_handles_labels()
+fig.suptitle("UltraFast-KR vs UltraFast", x=0.01, y=0.995, ha="left", va="top", fontsize=9, fontweight="bold")
+fig.legend(handles, labels_, loc="upper right", bbox_to_anchor=(0.995, 1.0), ncol=4, handlelength=2.4, frameon=False, borderaxespad=0.2)
+fig.tight_layout(pad=0.5, rect=(0, 0, 1, 0.93))
+save(fig, PNG_CHAT)
 for (s, n, u, a), (_, _, _, b) in zip(DATA["ultrafast"], DATA["ultrafast-kr"]):
     print(f"{s} | {n}: {a:.3f} -> {b:.3f} {u} ({change(a, b):+.1f}%)")

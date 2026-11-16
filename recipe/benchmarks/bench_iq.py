@@ -6,8 +6,8 @@ Uses the first question of each of the eight MT-Bench categories in English and
 the same eight questions from KoMT-Bench in Korean. Each prompt runs once with
 thinking off and once per listed reasoning effort. Speculative-decoding counters
 come from /metrics deltas around each request, so the server must be otherwise
-idle. After that, eight workers (the server's --max-num-seqs) keep sending
-requests back to back, and the tokens generated in a 40-second window after an
+idle. After that, eight workers (the server's --max-num-seqs; --streams sets other
+counts) keep sending requests back to back, and the tokens generated in a 40-second window after an
 8-second ramp give the aggregate throughput for each language and effort.
 Standard library only. The prompt texts are not part of this repository; fetch
 them once from the pinned sources:
@@ -175,7 +175,8 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=Path("bench_iq.json"))
     ap.add_argument("--modes", default="off:700,xhigh:1000", help="effort:max_tokens list (off, low, medium, xhigh)")
     ap.add_argument("--parallel", default="ko-off,en-off,ko-xhigh,en-xhigh", help="lang-effort list, empty to skip")
-    ap.add_argument("--streams", type=int, default=8)
+    ap.add_argument("--streams", default="8", help="worker counts for the parallel phases, comma-separated (for example 1,2,4,8)")
+    ap.add_argument("--no-single", action="store_true", help="skip the single-request pass")
     ap.add_argument("--ramp", type=float, default=8.0)
     ap.add_argument("--window", type=float, default=40.0)
     ap.add_argument("--keep-text", action="store_true", help="keep the generated text in the output file")
@@ -190,9 +191,10 @@ def main() -> int:
         ap.error("--prompts is required (create it with --fetch-prompts)")
     prompts = json.loads(cfg.prompts.read_text(encoding="utf-8"))
     modes = [(m.split(":")[0], int(m.split(":")[1])) for m in cfg.modes.split(",")]
+    stream_counts = [int(x) for x in cfg.streams.split(",")]
     chat(cfg, "Reply with OK.", "off", 16)  # warmup
     rows = []
-    for p in prompts:
+    for p in [] if cfg.no_single else prompts:
         for effort, max_tokens in modes:
             r = chat(cfg, p["user"], effort, max_tokens)
             if not cfg.keep_text:
@@ -202,12 +204,13 @@ def main() -> int:
             print(f"{p['id']:7s} {effort:6s} {r['decode_tok_s'] or 0:6.1f} tok/s  tokens/step {r['tokens_per_step'] or 0:.2f}  "
                   f"tokens {r['completion_tokens']}", flush=True)
     parallel = []
-    for phase in [x for x in cfg.parallel.split(",") if x]:
-        lang, effort = phase.split("-")
-        r = aggregate(cfg, prompts, lang, effort, dict(modes).get(effort, 700))
-        parallel.append(r)
-        print(f"{cfg.streams} streams {lang}-{effort:6s} {r['tok_s']:6.1f} tok/s  tokens/step {r['tokens_per_step'] or 0:.2f}  "
-              f"requests {r['requests']}  errors {r['errors']}", flush=True)
+    for cfg.streams in stream_counts:
+        for phase in [x for x in cfg.parallel.split(",") if x]:
+            lang, effort = phase.split("-")
+            r = aggregate(cfg, prompts, lang, effort, dict(modes).get(effort, 700))
+            parallel.append(r)
+            print(f"{cfg.streams} streams {lang}-{effort:6s} {r['tok_s']:6.1f} tok/s  tokens/step {r['tokens_per_step'] or 0:.2f}  "
+                  f"requests {r['requests']}  errors {r['errors']}", flush=True)
     summary = {f"{lang}-{effort}": summarize(rows, lang, effort) for lang in ("en", "ko") for effort, _ in modes}
     summary.update({lang: summarize(rows, lang) for lang in ("en", "ko")})
     cfg.out.write_text(json.dumps({"label": cfg.label, "modes": modes, "summary": summary, "parallel": parallel, "rows": rows},

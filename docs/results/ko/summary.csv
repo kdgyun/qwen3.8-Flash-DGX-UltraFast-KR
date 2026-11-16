@@ -32,3 +32,35 @@ Copy-heavy peak decode,"Korean, 5 streams",tok/s,78.1,189.1,142.1
 Copy-heavy peak decode,"Korean, 6 streams",tok/s,83.8,208.5,148.7
 Copy-heavy peak decode,"Korean, 7 streams",tok/s,91.8,223.0,142.9
 Copy-heavy peak decode,"Korean, 8 streams",tok/s,97.2,246.1,153.2
+"Chat total throughput, non-think","English, 1 stream",tok/s,54.9,54.7,-0.3
+"Chat total throughput, non-think","English, 2 streams",tok/s,79.0,85.1,7.7
+"Chat total throughput, non-think","English, 3 streams",tok/s,96.7,99.6,2.9
+"Chat total throughput, non-think","English, 4 streams",tok/s,109.2,120.7,10.5
+"Chat total throughput, non-think","English, 5 streams",tok/s,124.2,127.6,2.7
+"Chat total throughput, non-think","English, 6 streams",tok/s,133.3,138.8,4.1
+"Chat total throughput, non-think","English, 7 streams",tok/s,140.1,150.6,7.5
+"Chat total throughput, non-think","English, 8 streams",tok/s,148.4,156.2,5.2
+"Chat total throughput, non-think","Korean, 1 stream",tok/s,24.6,51.0,107.3
+"Chat total throughput, non-think","Korean, 2 streams",tok/s,44.6,77.3,73.5
+"Chat total throughput, non-think","Korean, 3 streams",tok/s,61.5,92.2,49.9
+"Chat total throughput, non-think","Korean, 4 streams",tok/s,73.7,116.2,57.7
+"Chat total throughput, non-think","Korean, 5 streams",tok/s,76.7,124.6,62.5
+"Chat total throughput, non-think","Korean, 6 streams",tok/s,83.8,137.2,63.8
+"Chat total throughput, non-think","Korean, 7 streams",tok/s,86.9,139.8,60.9
+"Chat total throughput, non-think","Korean, 8 streams",tok/s,95.3,152.3,59.8
+"Chat total throughput, think xhigh","English, 1 stream",tok/s,44.8,49.2,9.7
+"Chat total throughput, think xhigh","English, 2 streams",tok/s,68.5,73.2,6.7
+"Chat total throughput, think xhigh","English, 3 streams",tok/s,80.1,89.0,11.1
+"Chat total throughput, think xhigh","English, 4 streams",tok/s,96.1,104.9,9.1
+"Chat total throughput, think xhigh","English, 5 streams",tok/s,106.5,121.1,13.7
+"Chat total throughput, think xhigh","English, 6 streams",tok/s,119.7,125.3,4.7
+"Chat total throughput, think xhigh","English, 7 streams",tok/s,123.2,139.6,13.3
+"Chat total throughput, think xhigh","English, 8 streams",tok/s,136.4,146.6,7.4
+"Chat total throughput, think xhigh","Korean, 1 stream",tok/s,27.8,48.0,72.9
+"Chat total throughput, think xhigh","Korean, 2 streams",tok/s,53.4,68.5,28.2
+"Chat total throughput, think xhigh","Korean, 3 streams",tok/s,53.8,87.6,62.8
+"Chat total throughput, think xhigh","Korean, 4 streams",tok/s,80.5,100.9,25.3
+"Chat total throughput, think xhigh","Korean, 5 streams",tok/s,92.2,109.0,18.2
+"Chat total throughput, think xhigh","Korean, 6 streams",tok/s,94.2,127.9,35.7
+"Chat total throughput, think xhigh","Korean, 7 streams",tok/s,102.3,137.5,34.4
+"Chat total throughput, think xhigh","Korean, 8 streams",tok/s,94.0,141.1,50.1
