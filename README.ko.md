@@ -55,7 +55,7 @@
 | UltraFast · 영어 · think xhigh | 44.8 | 68.5 | 80.1 | 96.1 | 106.5 | 119.7 | 123.2 | 136.4 |
 | UltraFast-KR · 영어 · think xhigh | 49.2 | 73.2 | 89.0 | 104.9 | 121.1 | 125.3 | 139.6 | 146.6 |
 
-MT-Bench·KoMT-Bench 질문으로 잰 값입니다(`bench_iq.py --streams 1,2,3,4,5,6,7,8`). 동시 요청 8개에서 한국어는 50.1~59.8%, 영어는 5.2~7.4% 빨라졌습니다.
+MT-Bench·KoMT-Bench 질문으로 잰 값입니다(`bench_iq.py --streams 1,2,3,4,5,6,7,8`). 동시 요청 8개에서 한국어는 50.1\~59.8%, 영어는 5.2\~7.4% 빨라졌습니다.
 
 **복사형 동시 요청 수별 처리량** (요청 수마다 3회 중 가장 빠른 값, tok/s)
 
@@ -68,7 +68,7 @@ MT-Bench·KoMT-Bench 질문으로 잰 값입니다(`bench_iq.py --streams 1,2,3,
 | UltraFast · 영어 | 73.7 | 117.4 | 154.3 | 178.0 | 190.8 | 219.1 | 234.1 | 259.2 |
 | UltraFast-KR · 영어 | 72.9 | 120.0 | 140.1 | 167.5 | 196.6 | 230.7 | 227.5 | 261.9 |
 
-원본 Results와 같은 측정(`bench_copy_streams.py`)이고, 한국어는 같은 구조의 한국어 복사 작업(`recipe/benchmarks/copy-prompts-ko.json`)으로 쟀습니다. 한국어 처리량이 2.4~2.5배로 늘어 영어와 거의 같아졌습니다.
+원본 Results와 같은 측정(`bench_copy_streams.py`)이고, 한국어는 같은 구조의 한국어 복사 작업(`recipe/benchmarks/copy-prompts-ko.json`)으로 쟀습니다. 한국어 처리량이 2.4\~2.5배로 늘어 영어와 거의 같아졌습니다.
 
 측정 원자료는 [docs/results/ko](docs/results/ko/)에 있습니다.
 
