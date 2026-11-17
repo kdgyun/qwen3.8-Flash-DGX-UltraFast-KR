@@ -1,13 +1,36 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Qwen3.8 Flash · DGX UltraFast-KR
+<p align="center"><img src="docs/assets/ko/banner.png" alt="UltraFast-KR: a pixel rabbit running beside a terminal that lists the Korean draft vocabulary, the retrained MTP drafter and the 64-token prefix cache" width="100%"></p>
 
-**English** · [한국어](README.ko.md)
+<h1 align="center">Qwen3.8 Flash · DGX UltraFast-KR</h1>
 
-A Qwen3.8-Flash-Next serving recipe optimized for Korean and coding-agent workloads. It is optimized by changing the MTP draft vocabulary, the MTP drafter and the prefix cache. Compared with the original UltraFast, Korean generation is up to 2.5 times faster and coding-agent throughput is 48.6% higher.
+<p align="center">
+  <img src="https://img.shields.io/badge/DGX%20Spark-GB10-76B900?logo=nvidia&logoColor=white" alt="DGX Spark GB10">
+  <img src="https://img.shields.io/badge/vLLM-MTP%20speculative%20decoding-3C5488" alt="vLLM MTP speculative decoding">
+  <img src="https://img.shields.io/badge/Korean-up%20to%202.5%C3%97%20faster-E64B35" alt="Korean up to 2.5 times faster">
+  <img src="https://img.shields.io/badge/coding%20agent-%2B48.6%25-00A087" alt="Coding agent +48.6%">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-4DBBD5" alt="License Apache-2.0"></a>
+</p>
+
+<p align="center"><b>English</b> · <a href="README.ko.md">한국어</a></p>
+
+A Qwen3.8-Flash-Next serving recipe optimized for Korean and coding-agent workloads. It is optimized by changing the MTP draft vocabulary, the MTP drafter and the prefix cache.
+
+## ✨ Highlights
+
+<table>
+  <tr>
+    <td align="center" width="240"><h2>up to 2.5×</h2>🇰🇷 faster Korean generation<br><sub>copy-heavy workload</sub></td>
+    <td align="center" width="240"><h2>+48.6%</h2>🤖 coding-agent throughput<br><sub>8 parallel requests</sub></td>
+    <td align="center" width="240"><h2>−35.6%</h2>⚡ time to first token<br><sub>next turn of a coding agent</sub></td>
+  </tr>
+</table>
+
+## 📊 Benchmarks
 
 <p align="center"><img src="docs/assets/ko/ultrafast-kr.png" alt="UltraFast and UltraFast-KR compared: single-request decode speed, total throughput of 8 parallel requests and time to first token on the next turn" width="100%"></p>
 
-## Results
+<details>
+<summary><b>Numbers</b>: single request, 8 parallel requests and next turn</summary>
 
 **Single request** decode speed (tok/s)
 
@@ -40,9 +63,16 @@ A Qwen3.8-Flash-Next serving recipe optimized for Korean and coding-agent worklo
 | Coding agent | 0.742 | **0.478** | **−35.6%** |
 | Korean chat | 0.689 | **0.513** | **−25.5%** |
 
-**Chat throughput by concurrent streams** (requests sent back to back, total from 8 s to 48 s, tok/s)
+</details>
+
+### Chat throughput by concurrent streams
 
 <p align="center"><img src="docs/assets/ko/chat-streams.png" alt="English and Korean chat throughput of UltraFast and UltraFast-KR at one through eight concurrent streams, non-think and think xhigh" width="100%"></p>
+
+Requests are sent back to back with the MT-Bench and KoMT-Bench questions, and the total from 8 s to 48 s is counted. At eight streams Korean is 50.1 to 59.8% faster and English 5.2 to 7.4% faster.
+
+<details>
+<summary><b>Numbers</b> (tok/s)</summary>
 
 | Streams | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -55,11 +85,16 @@ A Qwen3.8-Flash-Next serving recipe optimized for Korean and coding-agent worklo
 | UltraFast, English, think xhigh | 44.8 | 68.5 | 80.1 | 96.1 | 106.5 | 119.7 | 123.2 | 136.4 |
 | UltraFast-KR, English, think xhigh | 49.2 | 73.2 | 89.0 | 104.9 | 121.1 | 125.3 | 139.6 | 146.6 |
 
-Measured with the MT-Bench and KoMT-Bench questions (`bench_iq.py --streams 1,2,3,4,5,6,7,8`). At eight streams Korean is 50.1 to 59.8% faster and English 5.2 to 7.4% faster.
+</details>
 
-**Copy-heavy throughput by concurrent streams** (peak of three rounds per stream count, tok/s)
+### Copy-heavy throughput by concurrent streams
 
 <p align="center"><img src="docs/assets/ko/streams.png" alt="English and Korean copy-heavy throughput of UltraFast and UltraFast-KR at one through eight concurrent streams" width="100%"></p>
+
+The same measurement as the original Results (`bench_copy_streams.py`), with a Korean copy workload of the same shape (`recipe/benchmarks/copy-prompts-ko.json`). Korean throughput grows 2.4 to 2.5 times and nearly matches English.
+
+<details>
+<summary><b>Numbers</b> (peak of three rounds per stream count, tok/s)</summary>
 
 | Streams | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -68,19 +103,38 @@ Measured with the MT-Bench and KoMT-Bench questions (`bench_iq.py --streams 1,2,
 | UltraFast, English | 73.7 | 117.4 | 154.3 | 178.0 | 190.8 | 219.1 | 234.1 | 259.2 |
 | UltraFast-KR, English | 72.9 | 120.0 | 140.1 | 167.5 | 196.6 | 230.7 | 227.5 | 261.9 |
 
-This is the original Results measurement (`bench_copy_streams.py`); the Korean rows use a Korean copy workload of the same shape (`recipe/benchmarks/copy-prompts-ko.json`). Korean throughput grows 2.4 to 2.5 times and nearly matches English.
+</details>
 
 The raw measurements are in [docs/results/ko](docs/results/ko/).
 
-## What was optimized
+## 🧩 What's inside
 
-- **Korean draft vocabulary**: the MTP draft vocabulary gains the 26,816 tokens used most in public Korean datasets (65,536 → 92,352 ids). The original vocabulary has no Hangul token, so drafts almost never matched Korean answers.
-- **Retrained MTP drafter**: the drafter was retrained on Korean, English, coding and tool-calling answers that this model wrote to prompts from thirteen public datasets. More tokens are accepted per verification step, so generation is faster.
-- **64-token prefix cache**: for requests that resend earlier context, such as chats and agents, the server reuses the computed prefix in 64-token units instead of 1,600-token blocks. The first token arrives sooner and parallel throughput rises.
+```mermaid
+flowchart LR
+    R(["Request"]) --> C["♻️ Prefix cache<br/>64-token units"]
+    C --> S
+    subgraph S["MTP speculative decoding"]
+        direction LR
+        D["🧠 Retrained MTP drafter<br/>92,352-id draft vocabulary"] -->|draft tokens| M["Qwen3.8-Flash-Next<br/>verifies every draft token"]
+    end
+    S --> A(["Answer"])
+    classDef kr fill:#FDECEA,stroke:#E64B35,color:#1F2328
+    classDef base fill:#EEF1F8,stroke:#3C5488,color:#1F2328
+    class C,D kr
+    class M base
+    style S fill:#FFFFFF,stroke:#8491B4,stroke-dasharray:4 3,color:#1F2328
+```
 
-The target model verifies every drafted token before accepting it, so answer quality matches the original.
+| | What changed | Effect |
+|:---:|---|---|
+| 🇰🇷 | **Korean draft vocabulary**<br>65,536 → 92,352 ids, adding the 26,816 tokens used most in public Korean datasets | The original vocabulary has no Hangul token, so drafts almost never matched Korean answers. Now they do. |
+| 🧠 | **Retrained MTP drafter**<br>retrained on Korean, English, coding and tool-calling answers that this model wrote to prompts from thirteen public datasets | More tokens are accepted per verification step, so generation is faster. |
+| ♻️ | **64-token prefix cache**<br>reuses the computed prefix in 64-token units instead of 1,600-token blocks | Chats and agents that resend earlier context get the first token sooner and more parallel throughput. |
 
-## Install
+> [!NOTE]
+> The target model verifies every drafted token before accepting it, so answer quality matches the original.
+
+## 🚀 Install
 
 You need a DGX Spark (GB10), ARM64 Linux, Docker with the NVIDIA container runtime, Python 3 and `jq`. The model files take about 140 GB of disk and the Docker image about 31 GB.
 
@@ -128,9 +182,10 @@ You need a DGX Spark (GB10), ARM64 Linux, Docker with the NVIDIA container runti
      -d '{"model":"qwen","messages":[{"role":"user","content":"Say hello in one sentence."}],"max_tokens":512}'
    ```
 
-The API is OpenAI-compatible and the model name is `qwen`. From another machine, open a tunnel with `ssh -N -L 8000:localhost:8000 <GB10>` and use `http://localhost:8000/v1`.
+> [!TIP]
+> The API is OpenAI-compatible and the model name is `qwen`. From another machine, open a tunnel with `ssh -N -L 8000:localhost:8000 <GB10>` and use `http://localhost:8000/v1`.
 
-## Measuring again
+## 🔁 Reproduce the benchmarks
 
 One command reruns every measurement in this README. It starts the original UltraFast and UltraFast-KR in turn, measures both and redraws the charts and summary, in about 4 hours. Both drafter directories (the original `recipe/build/model/build.sh` and `recipe/build/model/build-ko.sh`) must exist.
 
@@ -141,10 +196,10 @@ bash recipe/benchmarks/compare.sh --run
 
 To measure only the running server, use `bash recipe/benchmarks/run_all.sh --run <label> <results-dir>`. No prompt text is stored here: the first run rebuilds the 48 coding prompts exactly from pinned public datasets (about 850 MB to download), and the MT-Bench and KoMT-Bench questions are fetched from pinned sources at run time.
 
-## License
+## 📄 License
 
 Apache-2.0. The retrained MTP drafter modifies the weights of Qwen3.8-Flash-Next, so it follows the Qwen Community License 1.0. [NOTICE](NOTICE) lists the datasets used and their licenses.
 
-## Based on
+## 🙏 Based on
 
 Based on [dime-online/qwen3.8-Flash-DGX-UltraFast](https://github.com/dime-online/qwen3.8-Flash-DGX-UltraFast) v16b (UltraFast).
