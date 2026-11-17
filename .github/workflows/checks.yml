@@ -7,7 +7,9 @@ name: checks
 
 jobs:
   static-and-cpu:
-    runs-on: ubuntu-latest
+    # KR edition: pinned, because ubuntu-latest moved to Ubuntu 26.04 (Python 3.14), where numpy 2.2.6 has no
+    # wheel and a source build breaks test_rtn_int4_gptq.py; the tests pass on 24.04 as upstream ran them.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:

@@ -1,0 +1,488 @@
+{
+ "description": "Pinned inputs of the 48 coding prompts. make_code_prompts.py downloads these dataset files, replays the sampling with the seed, renders the listed prompts with the model's chat template and checks every prompt against its sha256. Only ids, settings and checksums are stored here, no dataset text.",
+ "seed": 20261113,
+ "sources": {
+  "magic_oss": {
+   "repo": "ise-uiuc/Magicoder-OSS-Instruct-75K",
+   "revision": "5f839b1f368a76b161028bb9edff055db34022b2",
+   "path": "data-oss_instruct-decontaminated.jsonl",
+   "sha256": "f988f14d3516a9f958eeea310f63903727c6d3463bc9cb435288b6ca4bb09cf9",
+   "bytes": 203201169,
+   "license": "MIT"
+  },
+  "magic_evol": {
+   "repo": "ise-uiuc/Magicoder-Evol-Instruct-110K",
+   "revision": "b0079beaa0361d82412520b873715bee59cc7dd4",
+   "path": "data-evol_instruct-decontaminated.jsonl",
+   "sha256": "99d8bab4c443050e5bb4bc339f709de8bcccf81cb83e15ef8d53369c5d8dc495",
+   "bytes": 255186224,
+   "license": "Apache-2.0"
+  },
+  "glaive": {
+   "repo": "glaiveai/glaive-function-calling-v2",
+   "revision": "e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac",
+   "path": "glaive-function-calling-v2.json",
+   "sha256": "e9b5d671812b5ca2fbd7b625a37d5c99a19576c37252cdc806defe256aea6dad",
+   "bytes": 271190065,
+   "license": "Apache-2.0"
+  },
+  "hermes": {
+   "repo": "NousResearch/hermes-function-calling-v1",
+   "revision": "dae3e1d28cfbcf4b915c04ea1e072030529b4bda",
+   "path": "func-calling-singleturn.json",
+   "sha256": "fb2df9fe3f295dfd65b223c2dbf04d6b90006357d737f8f8927749f0bea09527",
+   "bytes": 17793686,
+   "license": "Apache-2.0"
+  },
+  "swe_agent": {
+   "repo": "nebius/SWE-agent-trajectories",
+   "revision": "68195a1450865274106246d0d0296a1d6807b88e",
+   "path": "data/train-00000-of-00012.parquet",
+   "sha256": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13",
+   "bytes": 89182938,
+   "license": "CC-BY-4.0"
+  },
+  "code_act": {
+   "repo": "xingyaoww/code-act",
+   "revision": "afba34367a8609a1d0044eded531548ab71a58cf",
+   "path": "data/codeact-00000-of-00001-41e65239aebc832c.parquet",
+   "sha256": "52ed32e5c7f02102873e8a93b8faddcb08bee7e71222a2994921fedd5fe02181",
+   "bytes": 10684931,
+   "license": "Apache-2.0"
+  }
+ },
+ "prompts": [
+  {
+   "id": "q2-00162",
+   "kind": "code",
+   "lang": "en",
+   "src": "magic_oss",
+   "effort": "xhigh",
+   "prompt_tokens": 211,
+   "sha256": "d79c43c3458e2763a5041e97e1fb40146fd6afdf07167c26f2703ee881b2bbcb"
+  },
+  {
+   "id": "q2-00290",
+   "kind": "code",
+   "lang": "en",
+   "src": "magic_oss",
+   "effort": "off",
+   "prompt_tokens": 821,
+   "sha256": "056c3bc857b7ea525b3b7962561a1421ef7e9c77616b9547e5bdff13630ac542"
+  },
+  {
+   "id": "q2-00444",
+   "kind": "code",
+   "lang": "en",
+   "src": "magic_oss",
+   "effort": "low",
+   "prompt_tokens": 305,
+   "sha256": "1825d5589a054408c0b81d31a768e6953a619bba841a0f1616dd46edc6d2b187"
+  },
+  {
+   "id": "q2-00617",
+   "kind": "code",
+   "lang": "en",
+   "src": "magic_oss",
+   "effort": "xhigh",
+   "prompt_tokens": 835,
+   "sha256": "dc5200bfc0de5dcd1a5341fe74b41fbb937dcb3b50628e5d4d1c8a5901dd77ca"
+  },
+  {
+   "id": "q2-00751",
+   "kind": "code",
+   "lang": "en",
+   "src": "magic_oss",
+   "effort": "low",
+   "prompt_tokens": 812,
+   "sha256": "8e219763404da6b0f3e11d96e719eb99c510b9419bc3d75dd792bbd1696f1c47"
+  },
+  {
+   "id": "q2-00842",
+   "kind": "code",
+   "lang": "en",
+   "src": "magic_evol",
+   "effort": "off",
+   "prompt_tokens": 80,
+   "sha256": "f49e306c90cb6d0e5aa47804f8a6f03ddb458ba35b9d424ba95ca64242b14fe2"
+  },
+  {
+   "id": "q2-00960",
+   "kind": "code",
+   "lang": "en",
+   "src": "magic_evol",
+   "effort": "xhigh",
+   "prompt_tokens": 163,
+   "sha256": "8c41a3b75dc3dd0a7eb618b231ce37844439dd83927207afbca5650b834e846f"
+  },
+  {
+   "id": "q2-01059",
+   "kind": "code",
+   "lang": "en",
+   "src": "magic_evol",
+   "effort": "xhigh",
+   "prompt_tokens": 149,
+   "sha256": "cb80aa1b2dcc548fa03154f4a7d4b7db1ceeead022ec5cc259fda3092743773a"
+  },
+  {
+   "id": "q2-01088",
+   "kind": "code",
+   "lang": "en",
+   "src": "magic_evol",
+   "effort": "low",
+   "prompt_tokens": 82,
+   "sha256": "e5bee3a518524d8abc7036913a2d3816fdefb8887a09a49dd7545a42b2afcbef"
+  },
+  {
+   "id": "q2-01103",
+   "kind": "code",
+   "lang": "en",
+   "src": "magic_evol",
+   "effort": "off",
+   "prompt_tokens": 1040,
+   "sha256": "4c6ae208273ae09f5e2098db7ed30385a6fa7204e731a0c6631f70cea68833e2"
+  },
+  {
+   "id": "q2-01377",
+   "kind": "code",
+   "lang": "en",
+   "src": "magic_evol",
+   "effort": "xhigh",
+   "prompt_tokens": 781,
+   "sha256": "3096d0ecc6bded09b24c306c147a733fd523263636a5bc0d7a9c857e9e696810"
+  },
+  {
+   "id": "q2-01393",
+   "kind": "code",
+   "lang": "en",
+   "src": "magic_evol",
+   "effort": "xhigh",
+   "prompt_tokens": 376,
+   "sha256": "d184d6a1699eb3c575a6239e0c1f05b461cbe40089388890ce2137e5d1865278"
+  },
+  {
+   "id": "q2-01439",
+   "kind": "code",
+   "lang": "en",
+   "src": "magic_evol",
+   "effort": "low",
+   "prompt_tokens": 177,
+   "sha256": "845ebf865d6bd249f6cf5dd62ea0bbef677de622d1101d49787296b945bc254a"
+  },
+  {
+   "id": "q2-01443",
+   "kind": "code",
+   "lang": "en",
+   "src": "magic_evol",
+   "effort": "xhigh",
+   "prompt_tokens": 382,
+   "sha256": "e7e06e8fb34c9ae62ce42191fbeae453976f751044871eb474db1ca04a95f7a6"
+  },
+  {
+   "id": "q2-01656",
+   "kind": "code_ko",
+   "lang": "ko",
+   "src": "magic_oss",
+   "effort": "off",
+   "prompt_tokens": 811,
+   "sha256": "bb537b8d37cc18bb7d1fa808eef78e803272e2997542c578e63a313b7cf73adc"
+  },
+  {
+   "id": "q2-01673",
+   "kind": "code_ko",
+   "lang": "ko",
+   "src": "magic_oss",
+   "effort": "xhigh",
+   "prompt_tokens": 285,
+   "sha256": "a12224cb3f93a4948fb582cf609ac2dc6d7bd8b5e76b336cad8d8cfdc6e98355"
+  },
+  {
+   "id": "q2-01682",
+   "kind": "code_ko",
+   "lang": "ko",
+   "src": "magic_oss",
+   "effort": "off",
+   "prompt_tokens": 304,
+   "sha256": "8a096bebf498c4f5882614dc8e2fae393d19962c1e29c9bb20551780a58bc130"
+  },
+  {
+   "id": "q2-01698",
+   "kind": "code_ko",
+   "lang": "ko",
+   "src": "magic_oss",
+   "effort": "xhigh",
+   "prompt_tokens": 285,
+   "sha256": "b16873dfa807131759c763db61b2522a9e3f4dc76df1355dc310f5b529c820d9"
+  },
+  {
+   "id": "q2-01831",
+   "kind": "code_ko",
+   "lang": "ko",
+   "src": "magic_oss",
+   "effort": "xhigh",
+   "prompt_tokens": 908,
+   "sha256": "def02dd32548fef4333ee9ab632a7993c9e5c43a6a1aacc9086b29099445112b"
+  },
+  {
+   "id": "q2-01856",
+   "kind": "code_ko",
+   "lang": "ko",
+   "src": "magic_oss",
+   "effort": "low",
+   "prompt_tokens": 408,
+   "sha256": "f53b8141fbdc79e2918d9cec57ef4f64702536ff804d603163225120b718ea8a"
+  },
+  {
+   "id": "q2-01877",
+   "kind": "code_ko",
+   "lang": "ko",
+   "src": "magic_oss",
+   "effort": "xhigh",
+   "prompt_tokens": 772,
+   "sha256": "32657d8fda902ffbe0beec89877953aa5977a8bc0700d9f494b86343afaa29fa"
+  },
+  {
+   "id": "q2-01977",
+   "kind": "code_ko",
+   "lang": "ko",
+   "src": "magic_oss",
+   "effort": "off",
+   "prompt_tokens": 312,
+   "sha256": "12cea998e0dd03ba6081a1b81a6b320c1a8563a75c3a7c4346690c7d0b2b6141"
+  },
+  {
+   "id": "q2-02158",
+   "kind": "code_ko",
+   "lang": "ko",
+   "src": "magic_evol",
+   "effort": "low",
+   "prompt_tokens": 99,
+   "sha256": "522fc94bf48567dd62d6e7c89da2f3c11c5099da38f10247d04739a63338d057"
+  },
+  {
+   "id": "q2-02215",
+   "kind": "code_ko",
+   "lang": "ko",
+   "src": "magic_evol",
+   "effort": "off",
+   "prompt_tokens": 209,
+   "sha256": "4c0250288de6b0eedddb1a71abe9b4ae8aed9c0acdeaedbb7de1be4f5ce6e59f"
+  },
+  {
+   "id": "q2-02288",
+   "kind": "code_ko",
+   "lang": "ko",
+   "src": "magic_evol",
+   "effort": "xhigh",
+   "prompt_tokens": 118,
+   "sha256": "ad464c6d8b53af5f1033b7e438aa4b97a39a0722c25ea6ea9b1c5c2c9de0e37d"
+  },
+  {
+   "id": "q2-02312",
+   "kind": "code_ko",
+   "lang": "ko",
+   "src": "magic_evol",
+   "effort": "low",
+   "prompt_tokens": 131,
+   "sha256": "074d79727e096c19416fc79287c8fd6c835f9b0b363ca5458d923f097a410f30"
+  },
+  {
+   "id": "q2-02407",
+   "kind": "func",
+   "lang": "en",
+   "src": "glaive",
+   "effort": "low",
+   "prompt_tokens": 315,
+   "sha256": "6c80eb70f5f703fc29953a52b3525749a233ad0c063c76372cbe1da8c8d7d062"
+  },
+  {
+   "id": "q2-02457",
+   "kind": "func",
+   "lang": "en",
+   "src": "glaive",
+   "effort": "xhigh",
+   "prompt_tokens": 457,
+   "sha256": "b3efaaa4c01a991981527234847574a7b8669743a1007382398a6371b38acc12"
+  },
+  {
+   "id": "q2-02522",
+   "kind": "func",
+   "lang": "en",
+   "src": "glaive",
+   "effort": "xhigh",
+   "prompt_tokens": 386,
+   "sha256": "8c6011cb08678881bb90beb15a785d8d2719e52fd42bf8b95bd6a01c1a937eec"
+  },
+  {
+   "id": "q2-02597",
+   "kind": "func",
+   "lang": "en",
+   "src": "glaive",
+   "effort": "xhigh",
+   "prompt_tokens": 334,
+   "sha256": "cc185f2fc53660051f5d0d44f2d659d43dbedf4cb54a9caeb7dc3cd9af29dd27"
+  },
+  {
+   "id": "q2-02633",
+   "kind": "func",
+   "lang": "en",
+   "src": "glaive",
+   "effort": "off",
+   "prompt_tokens": 380,
+   "sha256": "ad9bf809fb8b87f44e9e1f7b709746b622d7ef7bfa5d16a66f68d7b175c3d944"
+  },
+  {
+   "id": "q2-02651",
+   "kind": "func",
+   "lang": "en",
+   "src": "glaive",
+   "effort": "xhigh",
+   "prompt_tokens": 324,
+   "sha256": "2753937722a7b1e815a6d8068f9453a75e942454c0f876c9e3eb3f3db4c10480"
+  },
+  {
+   "id": "q2-02675",
+   "kind": "func",
+   "lang": "en",
+   "src": "glaive",
+   "effort": "xhigh",
+   "prompt_tokens": 384,
+   "sha256": "76f3a53b70ba911652b1820dc81506d767740fc5c382f2bde947cb960722fefe"
+  },
+  {
+   "id": "q2-02680",
+   "kind": "func",
+   "lang": "en",
+   "src": "glaive",
+   "effort": "low",
+   "prompt_tokens": 426,
+   "sha256": "d18b35c921a084bcbc765074cad0581e0fb7e1ea2834d78604611d304160cc00"
+  },
+  {
+   "id": "q2-02713",
+   "kind": "agent",
+   "lang": "en",
+   "src": "swe_agent",
+   "effort": "xhigh",
+   "prompt_tokens": 3997,
+   "sha256": "9e1614d93a26e28ab7d08cf53d91a645d06bc179f8e981aa61d21fb0080bd33a"
+  },
+  {
+   "id": "q2-02736",
+   "kind": "agent",
+   "lang": "en",
+   "src": "swe_agent",
+   "effort": "xhigh",
+   "prompt_tokens": 4699,
+   "sha256": "952f4bdab83fe3ecb07d000e3dcdb32794f3b15d3e5b219b1dcfae595ca020ad"
+  },
+  {
+   "id": "q2-02741",
+   "kind": "agent",
+   "lang": "en",
+   "src": "swe_agent",
+   "effort": "xhigh",
+   "prompt_tokens": 3223,
+   "sha256": "9a3bb1870f0ee4d0ea79686f9a01e1a3be00ebc642b7847671109168c406ec36"
+  },
+  {
+   "id": "q2-02855",
+   "kind": "agent",
+   "lang": "en",
+   "src": "swe_agent",
+   "effort": "off",
+   "prompt_tokens": 5940,
+   "sha256": "78238053b7ea084b475ec1a82d3a9b90ac5f5e5872222e90d9593252573010c8"
+  },
+  {
+   "id": "q2-02875",
+   "kind": "agent",
+   "lang": "en",
+   "src": "swe_agent",
+   "effort": "off",
+   "prompt_tokens": 2666,
+   "sha256": "ff2b692bd441a6feb7ca23e0031103835565d262bf3376ce369b5bbabcfa06f3"
+  },
+  {
+   "id": "q2-02945",
+   "kind": "agent",
+   "lang": "en",
+   "src": "swe_agent",
+   "effort": "low",
+   "prompt_tokens": 4415,
+   "sha256": "66e438cb535cff0ee2ae5aeb424546597e82b93a5087efd1bc90286dfff82578"
+  },
+  {
+   "id": "q2-02990",
+   "kind": "agent",
+   "lang": "en",
+   "src": "swe_agent",
+   "effort": "off",
+   "prompt_tokens": 4042,
+   "sha256": "cf374460d62e4c9614137a9a114f6caaee6f4864b7c9e365374212707676d2e1"
+  },
+  {
+   "id": "q2-03030",
+   "kind": "agent",
+   "lang": "en",
+   "src": "swe_agent",
+   "effort": "xhigh",
+   "prompt_tokens": 5597,
+   "sha256": "7b015052306671fe1d7a7da117ed6f5bd2a2d9167221a0a560a3f3342742b539"
+  },
+  {
+   "id": "q2-03080",
+   "kind": "agent",
+   "lang": "en",
+   "src": "swe_agent",
+   "effort": "xhigh",
+   "prompt_tokens": 4781,
+   "sha256": "5aa56d7804a3d2a3f6bea37d829a3dfa19c973e341f3a72bf00a19848cd5ad53"
+  },
+  {
+   "id": "q2-03201",
+   "kind": "agent",
+   "lang": "en",
+   "src": "code_act",
+   "effort": "xhigh",
+   "prompt_tokens": 1485,
+   "sha256": "f975ebd153d989a0bec51916f3470a5ffa97d79cf133a6d4f60e284af7eed7a1"
+  },
+  {
+   "id": "q2-03211",
+   "kind": "agent",
+   "lang": "en",
+   "src": "code_act",
+   "effort": "low",
+   "prompt_tokens": 1543,
+   "sha256": "b700ec716706d1141c0c013f095438c2d97439f285c41bb7f74332ddb7728b87"
+  },
+  {
+   "id": "q2-03250",
+   "kind": "agent",
+   "lang": "en",
+   "src": "code_act",
+   "effort": "off",
+   "prompt_tokens": 1344,
+   "sha256": "f5fd6f32d6b83ff9b5d42cd5b4689b73e582c0e7764ea75380b7b3cfb1c96613"
+  },
+  {
+   "id": "q2-03264",
+   "kind": "agent",
+   "lang": "en",
+   "src": "code_act",
+   "effort": "xhigh",
+   "prompt_tokens": 1238,
+   "sha256": "0a9035ed8ead18e9fa28e7ac82883ef588e23fd8e1f125a0282210f5ea963fa0"
+  },
+  {
+   "id": "q2-03283",
+   "kind": "agent",
+   "lang": "en",
+   "src": "code_act",
+   "effort": "low",
+   "prompt_tokens": 1669,
+   "sha256": "53512361b04e9abd93eb9f3092744d8b6d0399736edeeb54486a114ef0907e07"
+  }
+ ]
+}

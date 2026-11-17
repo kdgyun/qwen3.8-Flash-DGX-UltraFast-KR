@@ -2,12 +2,15 @@
 # SPDX-License-Identifier: Apache-2.0
 """KR edition: compare UltraFast and UltraFast-KR from the numbers in docs/results/ko.
 
-Writes docs/results/ko/summary.csv and docs/assets/ko/{ultrafast-kr,streams,chat-streams}.png.
+Writes summary.csv into the results directory and {ultrafast-kr,streams,chat-streams}.png into the
+assets directory (defaults: docs/results/ko and docs/assets/ko; recipe/benchmarks/compare.sh points
+both at a fresh run).
 Run: uv run --with matplotlib --with SciencePlots python recipe/tools/make_ko_charts.py
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import io
 import json
@@ -25,10 +28,14 @@ from matplotlib.patches import Patch  # noqa: E402
 from matplotlib.ticker import NullLocator  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-RES = ROOT / "docs/results/ko"
-PNG = ROOT / "docs/assets/ko/ultrafast-kr.png"
-PNG_STREAMS = ROOT / "docs/assets/ko/streams.png"
-PNG_CHAT = ROOT / "docs/assets/ko/chat-streams.png"
+ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+ap.add_argument("--results", type=Path, default=ROOT / "docs/results/ko")
+ap.add_argument("--assets", type=Path, default=ROOT / "docs/assets/ko")
+ARGS = ap.parse_args()
+RES = ARGS.results
+PNG = ARGS.assets / "ultrafast-kr.png"
+PNG_STREAMS = ARGS.assets / "streams.png"
+PNG_CHAT = ARGS.assets / "chat-streams.png"
 CONFIGS = [("ultrafast", "UltraFast (baseline)", "#C8C8C8"), ("ultrafast-kr", "UltraFast-KR", "#404040")]
 CHAT = [("ko", "off", "Korean non-think", "Korean\nnon-think"), ("ko", "xhigh", "Korean think xhigh", "Korean\nthink xhigh"),
         ("en", "off", "English non-think", "English\nnon-think"), ("en", "xhigh", "English think xhigh", "English\nthink xhigh")]

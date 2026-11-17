@@ -130,6 +130,17 @@ You need a DGX Spark (GB10), ARM64 Linux, Docker with the NVIDIA container runti
 
 The API is OpenAI-compatible and the model name is `qwen`. From another machine, open a tunnel with `ssh -N -L 8000:localhost:8000 <GB10>` and use `http://localhost:8000/v1`.
 
+## Measuring again
+
+One command reruns every measurement in this README. It starts the original UltraFast and UltraFast-KR in turn, measures both and redraws the charts and summary, in about 4 hours. Both drafter directories (the original `recipe/build/model/build.sh` and `recipe/build/model/build-ko.sh`) must exist.
+
+```bash
+bash recipe/benchmarks/compare.sh --print
+bash recipe/benchmarks/compare.sh --run
+```
+
+To measure only the running server, use `bash recipe/benchmarks/run_all.sh --run <label> <results-dir>`. No prompt text is stored here: the first run rebuilds the 48 coding prompts exactly from pinned public datasets (about 850 MB to download), and the MT-Bench and KoMT-Bench questions are fetched from pinned sources at run time.
+
 ## License
 
 Apache-2.0. The retrained MTP drafter modifies the weights of Qwen3.8-Flash-Next, so it follows the Qwen Community License 1.0. [NOTICE](NOTICE) lists the datasets used and their licenses.

@@ -20,14 +20,18 @@ this repository and remain under their own terms.
 Korean edition (UltraFast-KR)
 https://github.com/kdgyun/qwen3.8-Flash-DGX-UltraFast-KR
 Modifications copyright 2026 kdgyun, licensed under the Apache License, Version 2.0.
-This fork changes recipe/build/model/build.sh, recipe/benchmarks/prompts.example.json and
-docs/CHANGELOG.md, rewrites README.md, and adds recipe/config/v16b-ko,
+This fork changes recipe/build/model/build.sh, recipe/benchmarks/prompts.example.json,
+.github/workflows/checks.yml (it runs on ubuntu-24.04) and docs/CHANGELOG.md, rewrites README.md,
+and adds recipe/config/v16b-ko,
 recipe/build/model/build-ko.sh, recipe/build/model/merge_mtp_ko.py,
 recipe/tools/build_draft_vocab_ko.py, recipe/tools/build_draft_vocab_ko.sh,
 recipe/tools/rank_ko_tokens.py, recipe/tools/ko_corpus.json, recipe/tools/make_ko_charts.py,
-recipe/benchmarks/bench_lang.py, recipe/benchmarks/bench_iq.py, recipe/benchmarks/copy-prompts-ko.json,
-README.ko.md, docs/results/ko and docs/assets/ko. Changed files carry a "KR edition" note where
-the format allows comments.
+recipe/benchmarks/bench_lang.py, recipe/benchmarks/bench_iq.py, recipe/benchmarks/bench_code.py,
+recipe/benchmarks/bench_turns.py, recipe/benchmarks/run_all.sh, recipe/benchmarks/compare.sh,
+recipe/benchmarks/make_code_prompts.py, recipe/benchmarks/fetch_code_prompts.sh,
+recipe/benchmarks/code-prompts.lock.json, recipe/benchmarks/copy-prompts-ko.json,
+recipe/benchmarks/ko-session-answers.json, README.ko.md, docs/results/ko and docs/assets/ko.
+Changed files carry a "KR edition" note where the format allows comments.
 
 The UltraFast-KR draft vocabulary ranks token ids by their frequency in the model-answer text
 of these datasets. The list holds token ids only and no text from them. The pinned revisions
@@ -60,5 +64,10 @@ part, retrained on answers that the served model wrote to prompts from these dat
 - glaiveai/glaive-function-calling-v2 (Apache-2.0)
 - nebius/SWE-agent-trajectories (CC BY 4.0)
 - xingyaoww/code-act (Apache-2.0)
+recipe/benchmarks/make_code_prompts.py rebuilds, from those datasets at their pinned revisions,
+the 48 coding, function-calling and agent prompts held out from that training that bench_code.py
+and bench_turns.py measure; code-prompts.lock.json stores only their ids, settings and checksums,
+and no dataset text is stored here. recipe/benchmarks/ko-session-answers.json holds answers that the served model wrote
+to KoMT-Bench questions; the questions are not stored here.
 bench_iq.py fetches its prompts at run time from MT-Bench (lm-sys/FastChat, Apache-2.0)
 and KoMT-Bench (LGAI-EXAONE, LGPL-3.0); the prompt texts are not stored here.

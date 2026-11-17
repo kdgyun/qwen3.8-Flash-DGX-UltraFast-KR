@@ -130,6 +130,17 @@ DGX Spark(GB10), ARM64 리눅스, Docker와 NVIDIA 컨테이너 런타임, Pytho
 
 API는 OpenAI 호환이고 모델 이름은 `qwen`입니다. 다른 컴퓨터에서는 `ssh -N -L 8000:localhost:8000 <GB10>`으로 터널을 열고 `http://localhost:8000/v1`에 접속합니다.
 
+## 측정 다시 하기
+
+README의 모든 측정을 명령 하나로 다시 돌릴 수 있습니다. 원본 UltraFast와 UltraFast-KR을 차례로 띄워 측정하고 그래프와 요약까지 다시 만들며, 약 4시간 걸립니다. 두 초안 폴더(원본 `recipe/build/model/build.sh`, `recipe/build/model/build-ko.sh`)가 있어야 합니다.
+
+```bash
+bash recipe/benchmarks/compare.sh --print
+bash recipe/benchmarks/compare.sh --run
+```
+
+지금 떠 있는 서버 하나만 재려면 `bash recipe/benchmarks/run_all.sh --run <이름> <결과 폴더>`를 씁니다. 질문 글은 레포에 넣지 않았습니다. 코딩형 48문항은 처음 실행할 때 고정된 공개 데이터셋(약 850MB)을 받아 원래와 똑같이 다시 만들고, MT-Bench·KoMT-Bench 질문도 실행할 때 고정된 원본에서 받아 옵니다.
+
 ## 라이선스
 
 Apache-2.0입니다. 재학습한 MTP 초안 층 파일은 Qwen3.8-Flash-Next의 가중치를 고친 것이라 Qwen Community License 1.0을 따릅니다. 사용한 데이터셋과 각 라이선스는 [NOTICE](NOTICE)에 있습니다.
