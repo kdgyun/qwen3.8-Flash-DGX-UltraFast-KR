@@ -1,11 +1,15 @@
 # SPDX-License-Identifier: Apache-2.0
-# KR edition (UltraFast-KR): same as recipe/config/v16b/env except MODEL_DIR, EXTRA and PORT.
+# KR edition (UltraFast-KR): same as recipe/config/v16b/env except MODEL_DIR, EXTRA, PORT,
+# LANG_MODE and LANG_BIAS.
 # MODEL_DIR is the drafter directory that recipe/build/model/build-ko.sh builds with the
 # retrained MTP drafter. EXTRA adds --prefix-match-unit 64, so the prefix cache reuses a
 # matching prompt prefix in 64-token units instead of whole 1,600-token attention blocks.
 # PORT publishes the API on the loopback interface only (reach it from another machine
 # through an SSH tunnel). Set PORT='8000' to publish it on every interface as v16b does; the
 # API has no authentication. The loopback address is assembled at launch time.
+# LANG_MODE keeps answers in one language, ko, zh, ja or en, by adding LANG_BIAS to the logits of
+# the tokens of other scripts (docs/CONFIGURATION.md#language-mode); empty turns it off. To switch
+# the running server, write a mode such as 'ja' to ~/.cache/qwen38-v16b-ko/lang-bias/mode.
 NAME='qwen38-flash'
 MODEL_DIR="$HOME/models/Qwen3.8-Flash-Next-W4A16-AutoRound-hybrid-mtpdense-g32-ko"
 TABLE_DIR="$HOME/models/ple-table-fp8"
@@ -36,3 +40,5 @@ CUDA_LAUNCH_BLOCKING='0'
 FLASHINFER_AUTOTUNE='0'
 PIN_PROMPT=''
 PIN_MAX_FRACTION='0.25'
+LANG_MODE='ko'
+LANG_BIAS='-5'

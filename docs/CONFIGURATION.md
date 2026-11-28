@@ -51,3 +51,20 @@ The MTP drafter scores only a 65,536-id subset of the model's vocabulary, shippe
 **Output quality.** Restricting the draft vocabulary changes only what the drafter proposes, not what the server emits. Out-of-slice logits are exactly −inf, so their draft probabilities are exactly zero and no sampler can propose them. The promoted `SPEC_EXTRA` selects block rejection with probabilistic draft sampling, and rejection sampling preserves the target model's output distribution for any proposal distribution that is positive on the tokens it draws. Every drafted token is verified by the target model before it is emitted. The reasoning is recorded with code references in [`vllm_mtp_draft_vocab.py`](../recipe/build/image/src/vllm_mtp_draft_vocab.py). Only the mean accepted length, and with it throughput and latency, can change. Sampled output is not guaranteed to be token-for-token identical to a run without the subset for the same seed.
 
 **Current limits.** The promoted launcher always supplies the bundled set, and the recipe does not yet ship a tool to build a set from other text. A launcher option to serve with the full draft vocabulary and a vocabulary builder are planned. Either one produces a new variant whose speed must be measured separately from the published v16b results.
+
+## Language mode
+
+[`recipe/config/v16b-ko/env`](../recipe/config/v16b-ko/env) sets `LANG_MODE='ko'` and `LANG_BIAS='-5'`. On `--run` its launcher stages [`recipe/src/lang_bias.py`](../recipe/src/lang_bias.py), a vLLM general plugin, with its entry point, the token classes of [`lang-ids.txt.gz`](../recipe/config/v16b-ko/lang-ids.txt.gz) and a `mode` file holding the mode and bias in `~/.cache/qwen38-v16b-ko/lang-bias`, and passes that folder to `serve.sh` as `LANG_BIAS_DIR`. `serve.sh` mounts it into the container's site-packages and at `/lang-bias`. With `LANG_BIAS_DIR` empty, as in v16b, it adds nothing and the v16b argv is unchanged.
+
+The plugin wraps the target model's `compute_logits` once the model runner has loaded it and adds the bias in place to every token of the classes that the mode lowers. Sampling and the speculative-decoding verifier both read these logits, while the MTP drafter keeps its own, so rejection sampling returns the biased target distribution. A bias b scales a token's probability against every other token by e^b before temperature scaling (about 1/150 at −5) without forbidding it, so an answer that must quote another script can still write it. This build rejects per-request `logit_bias` and custom logits processors while speculative decoding is on, which is why the mode applies to the whole server.
+
+| Mode | Lowered classes | Tokens |
+|---|---|---:|
+| `ko` | `han`, `kana` | 58,900 |
+| `zh` | `hangul`, `kana`, `han-ja-only` | 12,792 |
+| `ja` | `hangul`, `han-not-ja` | 31,417 |
+| `en` | `hangul`, `han`, `kana` | 65,707 |
+
+A token belongs to a class when its decoded text holds at least one character of it; byte pieces of a longer character count for nothing. `hangul` covers Hangul syllables and jamo (6,807 tokens), `han` CJK ideographs (55,328) and `kana` hiragana and katakana without the U+30FB middle dot (5,467). Japanese writes kanji, so `ja` lowers only `han-not-ja` (24,610): tokens with an ideograph outside CP932 (JIS X 0208 with its vendor extensions) other than the four 2010 Jōyō kanji it lacks, such as 们, 这 and 说. `zh` lowers `han-ja-only` (740): tokens with a JIS X 0208 kanji that neither GB 2312 nor Big5 has, such as 気, 込 and 駅. Characters that both languages share, such as 的 or 没有, are left alone. [`recipe/tools/build_lang_ids.py`](../recipe/tools/build_lang_ids.py) rebuilds the list from the tokenizer.
+
+The plugin checks the `mode` file at most twice a second and re-reads it when it changes, so `echo ja > ~/.cache/qwen38-v16b-ko/lang-bias/mode` switches the running server, `echo 'ja -3' > …` also changes the bias and `off` turns it off. The next `--run` writes the env values again.

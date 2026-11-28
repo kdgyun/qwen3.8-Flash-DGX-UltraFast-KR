@@ -130,9 +130,10 @@ flowchart LR
 | 🇰🇷 | **Korean draft vocabulary**<br>65,536 → 92,352 ids, adding the 26,816 tokens used most in public Korean datasets | The original vocabulary has no Hangul token, so drafts almost never matched Korean answers. Now they do. |
 | 🧠 | **Retrained MTP drafter**<br>retrained on Korean, English, coding and tool-calling answers that this model wrote to prompts from thirteen public datasets | More tokens are accepted per verification step, so generation is faster. |
 | ♻️ | **64-token prefix cache**<br>reuses the computed prefix in 64-token units instead of 1,600-token blocks | Chats and agents that resend earlier context get the first token sooner and more parallel throughput. |
+| 🔤 | **Language mode**<br>`ko` · `zh` · `ja` · `en`, lowering the logits of other scripts by 5 | Answers stay in the chosen language instead of slipping in words of another, such as Chinese or Japanese in Korean. |
 
 > [!NOTE]
-> The target model verifies every drafted token before accepting it, so answer quality matches the original.
+> The target model verifies every drafted token before accepting it, so answer quality matches the original. The language mode is the one change that alters answers: it makes tokens of other scripts rarer.
 
 ## 🚀 Install
 
@@ -184,6 +185,25 @@ You need a DGX Spark (GB10), ARM64 Linux, Docker with the NVIDIA container runti
 
 > [!TIP]
 > The API is OpenAI-compatible and the model name is `qwen`. From another machine, open a tunnel with `ssh -N -L 8000:localhost:8000 <GB10>` and use `http://localhost:8000/v1`.
+
+## 🔤 Language mode
+
+The server keeps answers in one language by lowering the logits of other scripts by 5. `ko` is the default.
+
+| Mode | Lowers |
+|---|---|
+| `ko` | Chinese characters and Japanese kana |
+| `zh` | Hangul, Japanese kana and kanji used only in Japanese |
+| `ja` | Hangul and Chinese characters that Japanese does not use |
+| `en` | Hangul, Chinese characters and Japanese kana |
+
+Set `LANG_MODE` in `recipe/config/v16b-ko/env` (empty turns it off), or switch the running server; the next answer follows it.
+
+```bash
+echo ja > ~/.cache/qwen38-v16b-ko/lang-bias/mode
+```
+
+The mode applies to every request on the server. [CONFIGURATION.md](docs/CONFIGURATION.md#language-mode) defines each script.
 
 ## 🔁 Reproduce the benchmarks
 

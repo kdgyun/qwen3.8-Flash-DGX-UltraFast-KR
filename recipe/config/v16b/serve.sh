@@ -86,6 +86,19 @@ if [ -n "${LLG_PDL:-}" ];            then IT6_ARGS+=(-e "QWEN38NEXT_LLG_PDL=$LLG
 if [ -n "${VERIFY_TOPK_TRITON:-}" ]; then IT6_ARGS+=(-e "VLLM_VERIFY_TOPK_TRITON=$VERIFY_TOPK_TRITON"); fi
 if [ -n "${KEEP_DRAFT_BLOCKS:-}" ];  then IT6_ARGS+=(-e "VLLM_KEEP_DRAFT_BLOCKS=$KEEP_DRAFT_BLOCKS"); fi
 
+# Optional language-mode logit bias plugin, staged by recipe/config/v16b-ko/launch.sh as LANG_BIAS_DIR
+# with LANG_MODE and LANG_BIAS from its env. An empty LANG_BIAS_DIR, as in v16b, adds nothing.
+LANG_ARGS=()
+if [ -n "${LANG_BIAS_DIR:-}" ]; then
+  [ -r "$LANG_BIAS_DIR/lang-ids.txt.gz" ] || [ "${1:-}" = --print ] || { echo "serve.sh: LANG_BIAS_DIR has no readable lang-ids.txt.gz: $LANG_BIAS_DIR" >&2; exit 66; }
+  SITE=/usr/local/lib/python3.12/dist-packages
+  LANG_ARGS+=(-v "$LANG_BIAS_DIR/lang_bias.py:$SITE/lang_bias.py:ro"
+              -v "$LANG_BIAS_DIR/lang_bias-0.1.dist-info:$SITE/lang_bias-0.1.dist-info:ro"
+              -v "$LANG_BIAS_DIR:/lang-bias:ro"
+              -e LANG_BIAS_IDS=/lang-bias/lang-ids.txt.gz -e LANG_BIAS_FILE=/lang-bias/mode
+              -e "LANG_MODE=${LANG_MODE:-}" -e "LANG_BIAS=${LANG_BIAS:--5}")
+fi
+
 # The four flag strings below intentionally expand into separate argv words;
 # the promoted env supplies fixed, whitespace-separated flags.
 # shellcheck disable=SC2206
@@ -97,6 +110,7 @@ DOCKER_RUN=(docker run -d --name "$NAME" --restart unless-stopped \
   "${PLE_ARGS[@]}" \
   "${DV_ARGS[@]}" \
   "${IT6_ARGS[@]}" \
+  "${LANG_ARGS[@]}" \
   -e VLLM_HIT_DEBUG="${HIT_DEBUG:-0}" \
   -e VLLM_STEP_PROFILE="${STEP_PROFILE:-0}" \
   -e VLLM_PLE_MMAP_DIR=/ple-table \
